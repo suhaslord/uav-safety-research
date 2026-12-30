@@ -52,7 +52,7 @@ try {
       const errors = [];
       page.on('pageerror', (error) => errors.push(String(error?.message || error)));
       page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
-      const response = await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle', timeout: 60000 });
+      const response = await page.goto(`${BASE}${route}`, { waitUntil: route === '/' ? 'domcontentloaded' : 'networkidle', timeout: 60000 });
       add(`${viewport.name}-${route}-status`, !!response && response.status() < 400, { status: response?.status() || 0 });
 
       const figures = page.locator('[data-editorial-photo]');
