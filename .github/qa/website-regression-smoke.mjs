@@ -12,10 +12,12 @@ const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQ
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await page.goto(base, { waitUntil: 'load' });
+  assert.equal(await page.locator('[data-home-film]').evaluateAll(videos =>
+    videos.length === 2 && videos.every(video => !video.autoplay && video.paused)), true);
   await page.locator('#mobileMenuToggle').click();
   await page.waitForFunction(() => document.activeElement?.classList.contains('mobile-menu-close'));
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.waitForTimeout(200);
+  await page.waitForFunction(() => document.querySelector('#mobileMenuToggle').getAttribute('aria-expanded') === 'false', null, { timeout: 5000 });
   assert.equal(await page.locator('#mobileMenuToggle').getAttribute('aria-expanded'), 'false', 'desktop resize must close mobile navigation');
   assert.equal(await page.locator('#mobileMenuSheet').getAttribute('aria-hidden'), 'true');
   assert.equal(await page.evaluate(() => document.body.classList.contains('menu-open')), false);
@@ -62,6 +64,23 @@ try {
   assert.equal(await media.evaluate(() => window.pendingPlay.length), 0, 'a user pause must survive viewport changes');
   console.log('PASS slow video playback, reduced motion, and manual pause');
   await media.close();
+
+  const prototype = await browser.newPage({ viewport: { width: 375, height: 667 } });
+  await prototype.goto(`${base}/prototype/`);
+  const menu = prototype.locator('.tesla-page-menu');
+  const toggle = menu.locator('summary');
+  const headerBox = await prototype.locator('[data-tesla-header]').boundingBox();
+  const toggleBox = await toggle.boundingBox();
+  assert.ok(toggleBox.y >= headerBox.y && toggleBox.y + toggleBox.height <= headerBox.y + headerBox.height);
+  await toggle.click();
+  await menu.locator('nav').waitFor({ state: 'visible' });
+  await prototype.mouse.click(10, 550);
+  assert.equal(await menu.evaluate(el => el.open), false);
+  await toggle.click();
+  await prototype.locator('main a').first().focus();
+  assert.equal(await menu.evaluate(el => el.open), false);
+  await prototype.close();
+  console.log('PASS prototype header alignment and menu dismissal');
 
   const atlas = await browser.newPage();
   const frozen = await atlas.request.get(`${base}/failure-atlas-frozen.js?v=8`);

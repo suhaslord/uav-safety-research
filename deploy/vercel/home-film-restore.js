@@ -7,13 +7,15 @@
   if (!films.length) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = () => Boolean(navigator.connection && navigator.connection.saveData);
-  const state = new WeakMap();
+  const syncFilms = [];
 
   for (const [index, video] of films.entries()) {
     const toggle = video.closest('figure')?.querySelector('[data-film-toggle]');
     const footageLabel = index === 0 ? 'aircraft footage' : 'wind-tunnel footage';
     const filmState = { visible: false, manuallyPaused: false, request: 0 };
-    state.set(video, filmState);
+    const restrictPlayback = () => document.hidden || motion.matches || saveData();
+    video.autoplay = !restrictPlayback();
+    if (!video.autoplay) video.pause();
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -40,10 +42,11 @@
       const request = ++filmState.request;
       try {
         await video.play();
-        if (request !== filmState.request || document.hidden || !filmState.visible) video.pause();
+        if (document.hidden || !filmState.visible || filmState.manuallyPaused ||
+            (request !== filmState.request && restrictPlayback())) video.pause();
       } catch {
         // Browser policies may restrict playback; keep an explicit play control.
-        if (toggle) video.controls = true;
+        if (request === filmState.request && toggle) video.controls = true;
       }
       updateButton();
     };
@@ -71,6 +74,15 @@
     });
     updateButton();
 
+    syncFilms.push(() => {
+      if (restrictPlayback()) {
+        video.autoplay = false;
+        pause();
+      } else if (filmState.visible && video.paused) {
+        void play();
+      }
+    });
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
         filmState.visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
@@ -83,20 +95,7 @@
     }
   }
 
-  const sync = () => {
-    for (const video of films) {
-      const filmState = state.get(video);
-      if (!filmState) continue;
-      if (document.hidden || motion.matches || saveData()) {
-        ++filmState.request;
-        video.pause();
-      } else if (filmState.visible && !filmState.manuallyPaused) {
-        void video.play().catch(() => {
-          video.controls = true;
-        });
-      }
-    }
-  };
+  const sync = () => syncFilms.forEach(update => update());
   document.addEventListener('visibilitychange', sync);
   if (typeof motion.addEventListener === 'function') motion.addEventListener('change', sync);
   if (navigator.connection?.addEventListener) navigator.connection.addEventListener('change', sync);

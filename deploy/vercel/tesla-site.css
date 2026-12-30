@@ -47,6 +47,7 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode] [data-tesla
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  flex-direction: row;
   gap: 24px;
   background: #fff !important;
   border: 0 !important;
@@ -108,6 +109,9 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode] .tesla-page
   left: 0;
   right: 0;
   display: grid !important;
+  max-height: calc(100dvh - 56px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px !important;
   background: #fff;
   border-bottom: 1px solid #dedfe2;
