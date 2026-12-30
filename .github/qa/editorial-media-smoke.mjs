@@ -146,7 +146,7 @@ try {
             muted: video.muted,
             loop: video.loop,
             preload: video.getAttribute('preload') || '',
-            autoplayWhenVisible: video.hasAttribute('autoplay'),
+            pausedForReducedMotion: !video.autoplay && video.paused,
             hasToggle: !!video.closest('figure')?.querySelector('[data-film-toggle]'),
             sources: [...video.querySelectorAll('source')].map((source) => source.getAttribute('src') || ''),
             poster: video.getAttribute('poster') || ''
@@ -166,7 +166,7 @@ try {
         add(`${viewport.name}-home-camera-and-editorial-images-load`, state.allHomeImages.length === 3 && state.allHomeImages.every(image => image.loaded && new URL(image.src, BASE).pathname.startsWith('/media/')) && state.homeCameraImages.length === 2 && state.homeCameraImages.every(image => new URL(image.src, BASE).pathname.startsWith('/media/phase25/')), { images: state.allHomeImages });
         add(`${viewport.name}-home-no-remote-image-hotlinks`, state.remoteImageCount === 0, { remoteImageCount: state.remoteImageCount });
         add(`${viewport.name}-home-two-usable-video-controls`, state.homeVideos.length === 2 && state.homeVideos.every((video) => (video.controls || video.hasToggle) && video.playsInline), { videos: state.homeVideos });
-        add(`${viewport.name}-home-two-autoplay-ready-clips`, state.homeVideos.length === 2 && state.homeVideos.every((video) => video.muted && video.loop && video.autoplayWhenVisible), { videos: state.homeVideos });
+        add(`${viewport.name}-home-two-paused-clips`, state.homeVideos.length === 2 && state.homeVideos.every((video) => video.muted && video.loop && video.pausedForReducedMotion), { videos: state.homeVideos });
         add(`${viewport.name}-home-phase22-result-not-squeezed`, state.resultLayout === null || (!state.resultLayout.overlaps && !state.resultLayout.valueClips), { resultLayout: state.resultLayout });
         add(`${viewport.name}-home-two-local-video-sources`, state.homeVideos.length === 2 && state.homeVideos.every((video) => video.sources.some((source) => source.startsWith('/film/') && source.endsWith('.mp4')) && video.sources.some((source) => source.startsWith('/film/') && source.endsWith('.webm')) && video.poster.startsWith('/film/')), { videos: state.homeVideos });
         add(`${viewport.name}-home-context-media-credited`, state.contextFigures.length === 3 && state.contextFigures.every(figure => /context/i.test(figure.caption) && figure.source.startsWith('https://images.nasa.gov/')), { figures: state.contextFigures });

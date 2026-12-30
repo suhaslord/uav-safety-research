@@ -231,7 +231,7 @@ try {
     const film = await page.locator('.home-film-hero').evaluate(el => ({
       top: el.getBoundingClientRect().top,
       videos: document.querySelectorAll('video[data-home-film]').length,
-      mutedAutoplay: document.querySelectorAll('video[data-home-film][autoplay][muted][playsinline]').length,
+      pausedInlineFilms: [...document.querySelectorAll('video[data-home-film][muted][playsinline]')].filter(video => !video.autoplay && video.paused).length,
       contextLabels: document.querySelectorAll('video[data-home-film][aria-label*="not AegisLand"]').length,
       sourceLinks: document.querySelectorAll('.home-film-hero a[href]').length
     }));
@@ -240,7 +240,7 @@ try {
       models: el.querySelectorAll('[data-home-model]').length,
       controls: el.querySelectorAll('[data-home-condition]:not([disabled])').length
     }));
-    add('home-video-led-first-viewport', film.top < 1000 && film.videos === 2 && film.mutedAutoplay === 2 && film.contextLabels === 2, film);
+    add('home-video-led-first-viewport', film.top < 1000 && film.videos === 2 && film.pausedInlineFilms === 2 && film.contextLabels === 2, film);
     add('home-interactive-camera-comparison', preview.top > film.top && preview.models === 2 && preview.controls === 6, preview);
     add('home-main-question-and-hypothesis',
       /Can a drone recognize when its landing-pad detection is wrong\?/i.test(homeText)
