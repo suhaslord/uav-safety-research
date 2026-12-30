@@ -16,7 +16,7 @@ try {
   for(const width of [1440,940,768,375,320]) {
     const context=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});
     const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(base+'/',{waitUntil:'networkidle'});
+    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>document.querySelector('#home-comparison')?.dataset.loaded==='true');
     for(const condition of payload.conditions) {
       await page.locator(`[data-home-condition="${condition}"]`).click();
@@ -73,14 +73,19 @@ try {
   const context=await browser.newContext({viewport:{width:1440,height:1000}});
   const broken=await context.newPage();
   await broken.route('**/failure-atlas-data.json*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...payload,cases:[]})}));
-  await broken.goto(base+'/',{waitUntil:'networkidle'});
+  await broken.goto(base+'/',{waitUntil:'domcontentloaded'});
+  await broken.locator('#home-case-note').filter({hasText:'Open Failure Atlas'}).waitFor();
   add('invalid-data-not-shown-as-zero',await broken.locator('[data-home-metric]').evaluateAll(items=>items.every(i=>i.textContent==='—')));
   add('invalid-data-actionable-error',/Open Failure Atlas/.test(await broken.locator('#home-case-note').innerText()));
   await context.close();
   const imageContext=await browser.newContext({viewport:{width:1440,height:1000}});
   const badImage=await imageContext.newPage();await badImage.route('**/media/phase25/**',r=>r.abort());
-  await badImage.goto(base+'/',{waitUntil:'networkidle'});
+  await badImage.goto(base+'/',{waitUntil:'domcontentloaded'});
   await badImage.waitForFunction(()=>document.querySelector('#home-comparison')?.dataset.loaded==='true');
+  await badImage.waitForFunction(()=>{
+    const placeholders=document.querySelectorAll('.home-camera__placeholder');
+    return placeholders.length===2&&[...placeholders].every(el=>el.textContent.includes('Image unavailable'));
+  });
   add('failed-image-hides-overlays',await badImage.locator('.home-boxes').evaluateAll(layers=>layers.every(l=>l.hidden)));
   add('failed-image-retains-measurements',await badImage.locator('[data-home-model="baseline"] [data-home-metric="tp"]').innerText()==='1');
   await imageContext.close();
