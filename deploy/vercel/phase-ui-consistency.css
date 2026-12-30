@@ -146,12 +146,12 @@ body.research-workspace .phase-role-card{
     min-height:44px!important;
   }
   body.research-workspace.archive-workspace .archive-filter[data-filter="all"]{
-    width:44px!important;
+    width:auto!important;
     min-width:44px!important;
     max-width:none!important;
-    flex:0 0 44px!important;
+    flex:0 0 auto!important;
     box-sizing:border-box!important;
-    padding-inline:0!important;
+    padding-inline:14px!important;
   }
 
   /* The same hero diagram type scale is used on every legacy phase. */

@@ -5,20 +5,31 @@
   html body.research-workspace.research-workspace .mobile-menu-toggle,
   html body.research-workspace.research-workspace .mobile-menu-sheet,
   html body.research-workspace.research-workspace .archive-menu-toggle,
-  html body.research-workspace.research-workspace .archive-menu-sheet{
+  html body.research-workspace.research-workspace .archive-menu-sheet,
+  html body.research-workspace.research-workspace .tesla-page-menu{
     display:none!important;
   }
 }
 
-/* The base bundle hides desktop navigation through 980px. Restore the homepage
-   header between its tablet menu cutoff and that inherited breakpoint. */
+/* The base bundle hides desktop navigation through 980px. Restore desktop
+   navigation across research-workspace shells between 901px and 980px where
+   the mobile menu is hidden. */
 @media (min-width:901px) and (max-width:980px){
-  html body.research-workspace.home-workspace .site-header{
+  html body.research-workspace.home-workspace .site-header,
+  html body.research-workspace.phase11-polish .site-header{
     grid-template-columns:auto minmax(0,1fr) auto!important;
   }
-  html body.research-workspace.home-workspace .site-nav,
-  html body.research-workspace.home-workspace .header-actions{
+  html body.research-workspace.research-workspace .site-nav,
+  html body.research-workspace.research-workspace .header-actions,
+  html body.research-workspace.research-workspace .signature-nav__links,
+  html body.research-workspace.research-workspace.archive-shell .top .nav{
     display:flex!important;
+  }
+  html body.research-workspace.research-workspace.archive-shell .top{
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+  }
+  html body.research-workspace.research-workspace .signature-nav{
+    grid-template-columns:auto minmax(0,1fr) auto!important;
   }
   /* A later global compact-header rule hides actions below 1100px. Keep the
      homepage controls visible at desktop widths where the mobile menu is off. */

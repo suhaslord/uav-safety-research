@@ -16,7 +16,7 @@
     const style = document.createElement('style');
     style.id = 'aegis-convergence-runtime';
     style.textContent = `
-      @media (min-width:701px){
+      @media (min-width:901px){
         html body.research-workspace.home-workspace #mobileMenuToggle,
         html body.research-workspace.home-workspace #mobileMenuSheet,
         html body.research-workspace .mobile-menu-toggle,
@@ -109,7 +109,7 @@
 
       // The convergence layout hides mobile navigation above 700px. Close its
       // state too, otherwise scrolling and keyboard focus remain trapped.
-      const desktop = window.matchMedia('(min-width: 701px)');
+      const desktop = window.matchMedia('(min-width: 901px)');
       const closeOnDesktop = () => {
         if (desktop.matches && sheet.getAttribute('aria-hidden') === 'false') close?.click();
       };

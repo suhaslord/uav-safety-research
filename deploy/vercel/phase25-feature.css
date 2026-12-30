@@ -55,9 +55,13 @@ body.atlas .atlas-hero .dek{max-width:760px}
 .archive-current span{grid-column:1/-1;color:#606a76;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .archive-current strong{font-size:clamp(22px,3vw,30px);font-weight:590;letter-spacing:-.035em}
 .archive-current p{grid-column:1;grid-row:3;margin:0;color:#535d69;font-size:13px;line-height:1.5}
-.archive-current a{grid-column:2;grid-row:2/4;display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;background:#1673c9;color:#fff;text-decoration:none;border-radius:4px;font-size:13px;font-weight:650}
-.archive-current a:hover{background:#0b579f}
-@media(max-width:680px){.archive-current{display:block;padding:20px}.archive-current strong{display:block;margin:8px 0}.archive-current a{margin-top:15px}}
+.archive-current__actions{grid-column:2;grid-row:2/4;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.archive-current a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;background:#1673c9;color:#fff;text-decoration:none;border-radius:4px;font-size:13px;font-weight:650;white-space:nowrap}
+.archive-current a:not(:first-child){background:#fff;color:#171a20;border:1px solid #d7dce2}
+.archive-current a:hover{background:#0b579f;color:#fff}
+.archive-current a:not(:first-child):hover{background:#eef1f4;color:#171a20}
+@media(max-width:900px){.archive-current{display:block;padding:20px}.archive-current strong{display:block;margin:8px 0}.archive-current__actions{justify-content:flex-start;margin-top:15px}}
+@media(max-width:680px){.archive-current a{margin-top:0}}
 
 /* Phase 25 stress lens: the photographs and charts have separate evidence labels. */
 .atlas-condition-controls{display:flex;flex-wrap:wrap;gap:7px}

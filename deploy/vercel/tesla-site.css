@@ -187,6 +187,7 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode] [data-tesla
   color: #fff !important;
 }
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] [data-tesla-hero="photo"] :is(.eyebrow, .kicker, .report-kicker, .signature-kicker, .fdi-eyebrow, .workspace-context) { color: #fff !important; }
+html body.tesla-site[data-site-presentation="tesla"][data-site-mode] [data-tesla-hero="photo"] .phase-identity-chip :is(span, strong) { color: rgb(255 255 255 / 90%) !important; }
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] [data-tesla-supporting] { font-size: 14px !important; font-weight: 400 !important; letter-spacing: normal !important; text-transform: none !important; margin-block: 12px 20px !important; }
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] [data-tesla-supporting] :is(span, b) { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; }
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] .section-head:has(> [data-tesla-supporting]) { display: block !important; max-width: 900px !important; }

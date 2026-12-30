@@ -25,7 +25,7 @@
   if (header) {
     header.dataset.teslaHeader = '';
     // Keep the existing navigation handlers; supply a native menu only where absent.
-    if (!header.querySelector('.mobile-menu-toggle, details, .menu-toggle')) {
+    if (!header.querySelector('.mobile-menu-toggle, .archive-menu-toggle, details, .menu-toggle')) {
       const links = [...header.querySelectorAll('nav a[href]')];
       if (links.length) {
         const menu = document.createElement('details');
