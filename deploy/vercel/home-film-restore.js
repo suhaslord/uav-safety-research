@@ -114,7 +114,7 @@
   const scenes = [
     {title: 'Landing Vision', subtitle: 'Know when the camera is wrong.',
       links: [['Open Camera Lab','/camera-lab/'],['Explore Research','#question']],
-      credit: 'NASA Armstrong footage', source: 'AFRC-2023-14003-01_Alta_X_First_Mission_Jay1'},
+      credit: 'NASA Armstrong footage · Flight context', source: 'AFRC-2023-14003-01_Alta_X_First_Mission_Jay1'},
     {title: 'Failure Atlas', subtitle: 'Explore 516 views of the landing pad.',
       links: [['Open Atlas','/failure-atlas/'],['Compare Frames','#camera-preview']],
       photo: 'acero-uav-landing.jpg', credit: 'NASA ACERO · Context photo', source: 'ACD24-0180-037'},
