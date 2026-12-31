@@ -615,11 +615,19 @@ html body.research-workspace.home-workspace.home-evidence-led .footer-links a { 
   html body.research-workspace.home-workspace.home-evidence-led .story-hypothesis > p:nth-child(2) { font-size: 18px; }
   html body.research-workspace.home-workspace.home-evidence-led :is(.story-findings-section, .story-method-section, .story-archive-section) { padding-block: 64px !important; }
   html body.research-workspace.home-workspace.home-evidence-led .home-comparison-feature { padding-block: 64px !important; }
-  html body.research-workspace.home-workspace.home-evidence-led .home-condition-tabs { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; }
-  html body.research-workspace.home-workspace.home-evidence-led .home-condition-tabs button { font-size: 12px; padding-inline: 12px; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-condition-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    justify-content: stretch;
+  }
+  html body.research-workspace.home-workspace.home-evidence-led .home-condition-tabs button { font-size: 12px; padding-inline: 8px; width: 100%; }
   html body.research-workspace.home-workspace.home-evidence-led .story-data-compare > div { padding: 4px 14px; }
   html body.research-workspace.home-workspace.home-evidence-led .story-data-compare strong { font-size: clamp(40px, 11vw, 56px); }
   html body.research-workspace.home-workspace.home-evidence-led .home-model { padding: 14px; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-case-metrics dt { font-size: 9px; letter-spacing: 0; text-transform: none; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-case-metrics dd { font-size: 18px; }
   html body.research-workspace.home-workspace.home-evidence-led .home-model-pair { gap: 12px !important; }
   html body.research-workspace.home-workspace.home-evidence-led .home-model__head { align-items: flex-start; }
   html body.research-workspace.home-workspace.home-evidence-led .home-model__head > span { font-size: 9px; }
@@ -628,6 +636,11 @@ html body.research-workspace.home-workspace.home-evidence-led .footer-links a { 
   html body.research-workspace.home-workspace.home-evidence-led .story-film-card > a { padding-inline: 16px; font-size: 13px; }
   html body.research-workspace.home-workspace.home-evidence-led .story-steps { grid-template-columns: 1fr; gap: 40px; max-width: 440px; margin-inline: auto; }
   html body.research-workspace.home-workspace.home-evidence-led .home-footer { align-items: center; padding: 24px 20px; }
+}
+@media (max-width: 560px) {
+  html body.research-workspace.home-workspace.home-evidence-led .home-model-pair { grid-template-columns: 1fr !important; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-case-metrics dt { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-case-metrics dd { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(body.home-evidence-led) { scroll-behavior: auto; }
