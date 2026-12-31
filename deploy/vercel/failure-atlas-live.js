@@ -23,6 +23,16 @@
     });
   }
 
+  // The frozen click handler reads the last hovered point. Taps have no hover.
+  const scatter = document.getElementById('scatter');
+  scatter?.addEventListener('click', event => {
+    scatter.dispatchEvent(new PointerEvent('pointermove', {
+      clientX: event.clientX,
+      clientY: event.clientY,
+      pointerType: event.pointerType
+    }));
+  }, { capture: true });
+
   const frozen = document.createElement('script');
   frozen.src = '/failure-atlas-frozen.js?v=8';
   frozen.addEventListener('error', () => {

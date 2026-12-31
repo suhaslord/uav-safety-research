@@ -99,7 +99,7 @@ try {
   }
   await archive.close();
 
-  const mobileAtlas = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const mobileAtlas = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
   await mobileAtlas.goto(`${base}/failure-atlas/`, { waitUntil: 'domcontentloaded' });
   const atlasMenu = mobileAtlas.locator('header details');
   await atlasMenu.locator('summary').click();
@@ -107,6 +107,25 @@ try {
   await mobileAtlas.keyboard.press('Escape');
   assert.equal(await atlasMenu.evaluate(el => el.open), false);
   assert.equal(await atlasMenu.locator('summary').evaluate(el => el === document.activeElement), true);
+  await mobileAtlas.locator('#matrix button').first().waitFor();
+  const scatter = mobileAtlas.locator('#scatter');
+  const position = await scatter.evaluate(canvas => {
+    const { width, height } = canvas;
+    const pixels = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+    for (let y = 20; y < height - 30; y++) {
+      for (let x = 50; x < width - 20; x++) {
+        const i = (y * width + x) * 4;
+        if (pixels[i + 3] > 100 && Math.abs(pixels[i] - pixels[i + 1]) > 40) {
+          return { x: x / devicePixelRatio, y: y / devicePixelRatio };
+        }
+      }
+    }
+  });
+  assert.ok(position, 'the chart should contain a plotted detection');
+  await scatter.tap({ position });
+  const detail = await mobileAtlas.locator('#point-detail').innerText();
+  assert.match(detail, /^Frame [0-9]+/);
+  assert.equal(Number(await mobileAtlas.locator('#frame-range').inputValue()) + 1, Number(detail.split(' ')[1]));
   await mobileAtlas.close();
   console.log('PASS archive comparison, link access and Atlas menu dismissal');
 
