@@ -125,8 +125,6 @@
   const photo = new Image();
   photo.className = 'scene-photo';
   photo.alt = '';
-  photo.hidden = true;
-  video.after(photo);
   let current = 0;
   function show(index) {
     current = (index + scenes.length) % scenes.length;
@@ -140,8 +138,12 @@
     dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
     caption.querySelector('span').textContent = scene.credit;
     caption.querySelector('a').href = 'https://images.nasa.gov/details/' + scene.source;
-    if (scene.photo) photo.src = '/media/' + scene.photo;
-    photo.hidden = !scene.photo;
+    if (scene.photo) {
+      photo.src = '/media/' + scene.photo;
+      video.after(photo);
+    } else {
+      photo.remove();
+    }
     video.hidden = !!scene.photo;
     toggle.hidden = !!scene.photo || !!video.error;
   }

@@ -699,8 +699,8 @@ html body.home-evidence-led.home-workspace .site-header { transition:background 
 html body.home-evidence-led.home-workspace .site-header .vase-brand__type strong {
   font-size:15px!important; letter-spacing:.28em!important;
 }
-html body.home-evidence-led.home-workspace .site-header .vase-brand__type small,
-html body.home-evidence-led.home-workspace .site-header .brand img { display:none!important; }
+html body.home-evidence-led.home-workspace .site-header .vase-brand__type small { display:none!important; }
+html body.home-evidence-led.home-workspace:not(.past-hero) .site-header .brand img { filter:brightness(0) invert(1); }
 html body.home-evidence-led.home-workspace.research-workspace:not(.past-hero) .site-header {
   background:transparent!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
 }

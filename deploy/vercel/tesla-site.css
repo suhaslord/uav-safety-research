@@ -561,7 +561,7 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode] footer a { 
   html body.tesla-site[data-site-presentation="tesla"][data-site-mode] :is(a, button, details) { transition: none !important; }
 }
 
-html body.tesla-site[data-site-mode] [data-tesla-header] .vase-brand :is(img,small) {
+html body.tesla-site[data-site-mode] [data-tesla-header] .vase-brand small {
   display: none !important;
 }
 html body.tesla-site[data-site-mode] [data-tesla-header] :is(.vase-brand,.brand) strong {
@@ -571,7 +571,7 @@ html body.tesla-site[data-site-mode] [data-tesla-header] :is(.vase-brand,.brand)
 }
 @media (max-width: 600px) {
   html body.tesla-site[data-site-mode] [data-tesla-header] :is(.vase-brand,.brand) strong {
-    font-size: 12px !important;
-    letter-spacing: .19em !important;
+    font-size: 11px !important;
+    letter-spacing: .15em !important;
   }
 }
