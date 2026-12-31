@@ -40,12 +40,18 @@ jobs:
             --archive .cache/phase25/airisim_dataset2.7z \
             --work .cache/phase25/rebuild \
             --out deploy/vercel/media/phase25
+      - name: Build and verify Camera Lab records
+        run: |
+          python -m scripts.build_reliability_prototype
+          python -m scripts.build_reliability_prototype --check
       - name: Fetch credited NASA photographs
         run: node deploy/vercel/fetch-editorial-media.mjs
       - name: Build static routes and project paths
         run: python deploy/github-pages/build.py --base-path /uav-safety-research
       - name: Verify all reconstructed images are in the Pages release
         run: |
+          test -s _pages/camera-lab/index.html
+          test -s _pages/prototype-cases.json
           test "$(find _pages/media/phase25 -type f -name '*.jpg' | wc -l)" -eq 516
           grep -q 'preview_count": 516' _pages/media/phase25/manifest.json
       - uses: actions/upload-pages-artifact@v4
