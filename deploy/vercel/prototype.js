@@ -128,7 +128,50 @@
   }
   function fail() {
     app.hidden=true;lookup['prototype-status'].hidden=false;
-    lookup['prototype-status'].textContent='The archived prototype data could not be verified or loaded. See Failure Atlas for the preserved research record.';
+    lookup['prototype-status'].textContent='The archived detector data could not be verified or loaded. See Failure Atlas for the preserved research record.';
+  }
+  function compareModels(condition,cutoff,refreshImage) {
+    for (const model of MODELS) {
+      const item=data.cases.get(model+'|'+condition+'|'+frame);
+      const view=document.getElementById(model+'-view');
+      if (refreshImage) {
+        const scene=document.createElement('div');
+        scene.className='paired-scene';
+        const image=new Image();
+        image.alt=view.querySelector('figcaption').textContent+' prediction on '+frame;
+        scene.append(image);
+        image.onload=()=>{
+          if (!item.top_box) return;
+          const box=document.createElement('span');
+          box.className='paired-box';
+          place(box,item.top_box);
+          scene.append(box);
+        };
+        image.onerror=()=>{scene.textContent='Frame unavailable. Measurements are still available.';};
+        image.src='/media/phase25/'+condition+'/'+frame;
+        view.replaceChildren(view.querySelector('figcaption'),scene,document.createElement('p'));
+      }
+      const outcome=decide(item.score,cutoff)?'Accept':'Abstain';
+      const result=!item.top_box?'No detection':item.top_correct?'Correct location':'Wrong location';
+      view.querySelector('p').textContent=outcome+' · '+result+' · '+percent(item.score)+' confidence';
+    }
+  }
+  function exportResults() {
+    const condition=lookup['condition-select'].value;
+    const cutoff=Number(lookup.cutoff.value);
+    const lines=['frame,model,condition,cutoff,score,decision,top_correct,top_iou'];
+    for (const id of data.frames) {
+      for (const model of MODELS) {
+        const item=data.cases.get(model+'|'+condition+'|'+id);
+        const decision=decide(item.score,cutoff)?'accept':'abstain';
+        lines.push([id,model,condition,cutoff,item.score,decision,item.top_correct,item.top_box?item.top_iou:''].join(','));
+      }
+    }
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    link.download='aegisland-'+condition+'-'+cutoff.toFixed(2)+'.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),10000);
   }
   function render(refreshImage=true) {
     if (!data)return;
@@ -162,6 +205,7 @@
       ? 'None accepted · rate undefined' : percent(result.error)+' of accepted';
     lookup['baseline-errors'].textContent=result.alwaysWrong+' / '+result.total;
     if(refreshImage)drawImage(record);
+    compareModels(condition,cutoff,refreshImage);
   }
   function step(delta) {
     const i=data.frames.indexOf(frame);
@@ -189,5 +233,8 @@
       lookup['next-frame'].addEventListener('click',()=>step(1));
       lookup['prototype-status'].hidden=true;app.hidden=false;
       render();
+      const download=document.getElementById('export-results');
+      download.addEventListener('click',exportResults);
+      download.disabled=false;
     }).catch(fail);
 })();

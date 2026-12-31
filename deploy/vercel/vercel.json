@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/camera-lab/",
+      "destination": "/prototype.html"
+    },
+    {
+      "source": "/camera-lab",
+      "destination": "/prototype.html"
+    },
+    {
       "source": "/prototype/",
       "destination": "/prototype.html"
     },

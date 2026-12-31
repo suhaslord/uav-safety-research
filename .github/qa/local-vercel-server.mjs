@@ -62,7 +62,7 @@ const server = http.createServer(async (req, res) => {
     return sendFile(res, path.join(deployRoot, 'phase22-detector-study.html'));
   }
 
-  if (/^\/prototype\/?$/i.test(p)) {
+  if (/^\/(?:prototype|camera-lab)\/?$/i.test(p)) {
     return sendFile(res, path.join(deployRoot, 'prototype.html'));
   }
 

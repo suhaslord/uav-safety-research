@@ -14,7 +14,7 @@
   const body = document.body;
   body.classList.add('tesla-site');
   body.dataset.sitePresentation = 'tesla';
-  body.dataset.siteMode = /\/(prototype|failure-atlas)\/?$/.test(location.pathname) ? 'operate' : 'read';
+  body.dataset.siteMode = /\/(prototype|camera-lab|failure-atlas)\/?$/.test(location.pathname) ? 'operate' : 'read';
 
   const assetBase = new URL('.', document.currentScript?.src || location.href);
   const updateViewport = () => body.style.setProperty('--site-viewport-width', `${document.documentElement.clientWidth}px`);

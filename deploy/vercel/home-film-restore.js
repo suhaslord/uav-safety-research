@@ -100,3 +100,67 @@
   if (typeof motion.addEventListener === 'function') motion.addEventListener('change', sync);
   if (navigator.connection?.addEventListener) navigator.connection.addEventListener('change', sync);
 })();
+
+(() => {
+  const hero = document.getElementById('top');
+  const controls = hero?.querySelector('.scene-controls');
+  if (!controls) return;
+  const film = hero.querySelector('.home-film-hero');
+  const video = film.querySelector('video');
+  const toggle = film.querySelector('[data-film-toggle]');
+  const caption = film.querySelector('figcaption');
+  const actions = hero.querySelectorAll('.actions a');
+  const dots = [...controls.querySelectorAll('[aria-pressed]')];
+  const scenes = [
+    {title: 'Landing Vision', subtitle: 'Know when the camera is wrong.',
+      links: [['Open Camera Lab','/camera-lab/'],['Explore Research','#question']],
+      credit: 'NASA Armstrong footage', source: 'AFRC-2023-14003-01_Alta_X_First_Mission_Jay1'},
+    {title: 'Failure Atlas', subtitle: 'Explore 516 views of the landing pad.',
+      links: [['Open Atlas','/failure-atlas/'],['Compare Frames','#camera-preview']],
+      photo: 'acero-uav-landing.jpg', credit: 'NASA ACERO · Context photo', source: 'ACD24-0180-037'},
+    {title: 'Research Archive', subtitle: 'Follow the evidence across 29 records.',
+      links: [['Browse Archive','/phases/'],['Reproduce Results','/reproduce/']],
+      photo: 'acero-ground-control.jpg', credit: 'NASA ACERO · Context photo', source: 'ACD24-0180-009'}
+  ];
+  const photo = new Image();
+  photo.className = 'scene-photo';
+  photo.alt = '';
+  photo.hidden = true;
+  video.after(photo);
+  let current = 0;
+  function show(index) {
+    current = (index + scenes.length) % scenes.length;
+    const scene = scenes[current];
+    hero.querySelector('h1').textContent = scene.title;
+    hero.querySelector('.hero-deck').textContent = scene.subtitle;
+    actions.forEach((link, i) => {
+      link.textContent = scene.links[i][0];
+      link.href = scene.links[i][1];
+    });
+    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+    caption.querySelector('span').textContent = scene.credit;
+    caption.querySelector('a').href = 'https://images.nasa.gov/details/' + scene.source;
+    if (scene.photo) photo.src = '/media/' + scene.photo;
+    photo.hidden = !scene.photo;
+    video.hidden = !!scene.photo;
+    toggle.hidden = !!scene.photo || !!video.error;
+  }
+  photo.addEventListener('error', () => show(0));
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) show(button.dataset.direction ? current + Number(button.dataset.direction) : dots.indexOf(button));
+  });
+  let start;
+  hero.addEventListener('touchstart', event => { start = event.touches[0]; }, {passive:true});
+  hero.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 2) show(current - Math.sign(dx));
+    start = null;
+  });
+  const updateHeader = () => document.body.classList.toggle('past-hero', scrollY > 32);
+  window.addEventListener('scroll', updateHeader, {passive:true});
+  updateHeader();
+  controls.hidden = false;
+})();

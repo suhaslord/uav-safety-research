@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Try AegisLand's offline landing-camera reliability prototype on archived camera predictions. This is a retrospective demonstration, not a safe-flight decision.">
-<title>AegisLand | Try the camera reliability prototype</title>
+<meta name="description" content="Compare two landing-pad detectors on 86 recorded frames, inspect errors and export results for six camera conditions.">
+<link rel="canonical" href="https://aegisland-research-cockpit.vercel.app/camera-lab/">
+<title>Camera Lab | AegisLand</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/tesla-site.css?v=1">
   <script defer src="/tesla-site.js?v=1"></script>
@@ -14,29 +15,20 @@
 <script defer src="/prototype.js?v=1"></script>
 </head>
 <body class="prototype-page">
-<a class="skip" href="#demo">Skip to prototype</a>
-<header class="nav"><a href="/" class="brand"><span class="mark">A</span><strong>AEGISLAND</strong></a>
-<nav aria-label="Main navigation"><a href="/">Research</a><a href="/failure-atlas/">Failure Atlas</a><a href="/reproduce/">Reproduce</a><a href="https://github.com/suhaslord/uav-safety-research">GitHub ↗</a></nav></header>
+<a class="skip" href="#demo">Skip to camera controls</a>
+<header class="nav"><a href="/" class="brand"><strong>AEGISLAND</strong></a>
+<nav aria-label="Main navigation"><a href="/">Research</a><a href="/failure-atlas/">Failure Atlas</a><a href="/phases/">Archive</a><a href="/reproduce/">Reproduce</a><a href="https://github.com/suhaslord/uav-safety-research">GitHub ↗</a></nav></header>
 <main>
-<section class="hero">
-<div class="wrap hero-grid">
-<div><p class="eyebrow">WORKING RESEARCH PROTOTYPE · RECORDED DATA</p>
-<h1>What if the camera<br><em>gets it wrong?</em></h1>
-<p class="intro">AegisLand checks how confident the detector is before accepting its landing-pad prediction. Try the same decision on saved camera results.</p>
-<div class="hero-links"><a class="primary-link" href="#demo">Try the prototype ↓</a><a href="/confidence-audit/">Why this matters ↗</a></div>
-<p class="disclaimer">This is an offline look at previously tested frames. It cannot control a drone and is not a tested landing-safety system.</p>
-</div>
-<div class="steps" aria-label="Prototype method">
-<div><span>01</span><strong>DETECT</strong><p>Read a saved camera prediction.</p></div>
-<div><span>02</span><strong>CHECK</strong><p>Accept it or abstain using the confidence score alone.</p></div>
-<div><span>03</span><strong>VERIFY</strong><p>Compare against the saved label afterward.</p></div>
-</div>
-</div>
-</section>
-
 <section class="demo" id="demo" aria-labelledby="demo-title">
 <div class="wrap">
-<div class="demo-top"><div><p class="eyebrow">LIVE DECISIONS ON ARCHIVED DETECTOR OUTPUT</p><h2 id="demo-title">Try the reliability check.</h2><p>Pick a camera condition, move the confidence cutoff, and see what the system would accept or hold back.</p></div><span class="tag">RETROSPECTIVE ONLY</span></div>
+<div class="lab-heading" data-tesla-hero="tool">
+  <div><h1 id="demo-title">Camera Lab</h1>
+  <p>Two detectors. Six camera conditions. The same 86 recorded frames.</p></div>
+  <div class="lab-actions">
+    <a href="/confidence-audit/">How it works</a>
+    <button type="button" id="export-results" disabled>Export CSV</button>
+  </div>
+</div>
 <div id="prototype-status" class="loading" role="status" aria-live="polite">Loading authenticated detector records…</div>
 <div id="prototype-app" hidden>
 <div class="control-bar">
@@ -49,11 +41,11 @@
 <select id="condition-select"><option value="clean">Clean</option><option value="blur">Blur</option><option value="low_light">Low light</option><option value="noise">Noise</option><option value="occlusion" selected>Occlusion</option><option value="mixed">Mixed</option></select>
 </div>
 <div class="control-group threshold-field">
-<label for="cutoff">Illustrative confidence cutoff <output id="cutoff-value" for="cutoff">0.50</output></label>
+<label for="cutoff">Confidence cutoff <output id="cutoff-value" for="cutoff">0.50</output></label>
 <input id="cutoff" type="range" min="0.05" max="0.95" step="0.05" value="0.50" aria-describedby="threshold-note">
 </div>
 </div>
-<p class="threshold-note" id="threshold-note">The cutoff here is for exploring old results, not for choosing or validating a real-world threshold.</p>
+<p class="threshold-note" id="threshold-note">Adjust the cutoff to see which predictions the detector would accept. This control is for exploring saved results, not for choosing or validating a real-world threshold.</p>
 <div class="demo-layout">
 <div class="visual-card">
 <div class="visual-head"><span id="frame-label">Archived camera image</span><span id="sequence-label">—</span></div>
@@ -80,6 +72,14 @@
 <p class="decision-note">The check reads the score only. The annotation is revealed here for evaluating that check after the decision.</p>
 </div>
 </div>
+<section class="model-comparison" aria-labelledby="compare-title">
+  <h2 id="compare-title">Detector comparison</h2>
+  <p>Both models use the same frame, camera condition and cutoff. The blue outline marks each model’s highest-scoring prediction.</p>
+  <div class="model-pair">
+    <figure id="baseline-view"><figcaption>Baseline</figcaption></figure>
+    <figure id="phase23-view"><figcaption>Phase 23</figcaption></figure>
+  </div>
+</section>
 <div class="summary">
 <div class="summary-title"><h3>All 86 saved frames in this condition</h3><p>Illustrative totals from two already-used videos. Changing the cutoff does not count as independent testing.</p></div>
 <div class="stat-grid">
@@ -93,7 +93,7 @@
 </div>
 </div>
 </section>
-<section class="what-next"><div class="wrap next-grid"><div><p class="eyebrow">WHAT'S NEXT</p><h2>Does it work on completely new camera recordings?</h2><p>That is the real research experiment. We still need new, independently captured sessions with labels, negative examples, and verified provenance before claiming this approach generalizes.</p></div><div class="next-links"><a href="https://github.com/suhaslord/uav-safety-research/blob/main/PROJECT_SHOWCASE.md">Research question ↗</a><a href="https://github.com/suhaslord/uav-safety-research/blob/main/docs/phase26_protocol.md">Independent-test protocol ↗</a><a href="/failure-atlas/">Explore saved failure cases ↗</a></div></div></section>
+<section class="what-next"><div class="wrap next-grid"><div><p class="eyebrow">WHAT'S NEXT</p><h2>Independent validation</h2><p>The results above come from two previously tested videos. Testing on new camera sessions is still pending. Camera Lab is not a tested landing-safety system and does not control a drone.</p></div><div class="next-links"><a href="https://github.com/suhaslord/uav-safety-research/blob/main/PROJECT_SHOWCASE.md">Research question ↗</a><a href="https://github.com/suhaslord/uav-safety-research/blob/main/docs/phase26_protocol.md">Independent-test protocol ↗</a><a href="/failure-atlas/">Explore saved failure cases ↗</a></div></div></section>
 </main>
 <footer><div class="wrap"><span>AegisLand · Reproducible perception research</span><span>Previously tested camera data, not autonomous flight control</span></div></footer>
 </body></html>

@@ -7,7 +7,7 @@
   <meta name="aegis-evidence-boundary" content="simulation_only=true; safety_acceptance=false; controller_tuning_allowed=false">
   <link rel="canonical" href="https://aegisland-research-cockpit.vercel.app/">
   <meta property="og:title" content="AegisLand | Know when the camera is wrong">
-  <meta property="og:description" content="One research question. One hypothesis. Real-image failure evidence, and an independent experiment still to come.">
+  <meta property="og:description" content="Explore 86 recorded frames, compare two detectors and see how camera conditions change landing-pad predictions.">
   <meta property="og:type" content="website"><meta property="og:url" content="https://aegisland-research-cockpit.vercel.app/">
   <title>AegisLand | Landing Camera Reliability Research</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7">
@@ -23,33 +23,32 @@
   <script defer src="/home-film-restore.js?v=2"></script>
 </head>
 <body class="research-workspace home-workspace home-evidence-led" data-presentation="evidence-led">
-  <!-- THESIS: Give AegisLand's existing research Tesla's image-led, centered composition.
-  OWN-WORLD: White navigation, full-bleed NASA context media, neutral sans-serif typography, blue and white rectangular actions.
-  STORY: Understand the camera question, inspect the retrospective finding, try the recorded-image prototype, and see the pending independent test.
-  FIRST VIEWPORT: Full-width aircraft footage, centered original headline and description, paired actions near the bottom, visible evidence and media caveats.
-  FORM: User-pinned Tesla reference; explicit brief overrides concept selection (seed 8f1be4a2).
-  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
   <a class="skip-link" href="#main">Skip to the research</a>
   <header class="site-header signature-nav">
     <a class="brand vase-brand" href="#top" aria-label="AegisLand home"><img src="/model-vase-mark.svg" alt=""><span class="vase-brand__type"><strong>AEGISLAND</strong><small>RESEARCH</small></span></a>
-    <nav class="site-nav signature-nav__links" aria-label="Primary navigation"><a href="#question">The question</a><a href="#findings">The finding</a><a href="/prototype/">Try prototype</a><a href="#camera-preview">Explore</a><a href="#next">Next test</a></nav>
+    <nav class="site-nav signature-nav__links" aria-label="Primary navigation"><a href="#question">Research</a><a href="#findings">Results</a><a href="/camera-lab/">Camera Lab</a><a href="/failure-atlas/">Failure Atlas</a><a href="/phases/">Archive</a></nav>
     <div class="header-actions"><a href="https://github.com/suhaslord/uav-safety-research" target="_blank" rel="noreferrer">GitHub ↗</a></div>
   </header>
   <button class="mobile-menu-toggle mobile-menu-floating" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mobileMenuSheet">Menu</button>
   <nav class="mobile-menu-sheet" id="mobileMenuSheet" aria-label="Mobile navigation" aria-hidden="true" inert>
     <div class="mobile-menu-head"><strong>AEGISLAND</strong><button class="mobile-menu-close" type="button" aria-label="Close navigation">Close</button></div>
-    <div class="mobile-menu-links"><a href="#question">Research question</a><a href="#findings">Finding</a><a href="/prototype/">Try working prototype</a><a href="#camera-preview">Explore the images</a><a href="#next">Next test</a><a href="/phases/">Full archive</a><a href="/reproduce/">Reproduce</a></div>
+    <div class="mobile-menu-links"><a href="#question">Research question</a><a href="#findings">Finding</a><a href="/camera-lab/">Camera Lab</a><a href="/failure-atlas/">Failure Atlas</a><a href="#next">Next test</a><a href="/phases/">Full archive</a><a href="/reproduce/">Reproduce</a></div>
     <div class="mobile-menu-meta"><a href="https://github.com/suhaslord/uav-safety-research" target="_blank" rel="noreferrer">Source repository</a></div>
   </nav>
   <main id="main">
-    <section class="evidence-hero" id="top" aria-labelledby="hero-title">
+    <section class="evidence-hero" aria-roledescription="carousel" id="top" aria-labelledby="hero-title">
       <div class="wrap evidence-hero__grid">
         <div class="evidence-hero__copy">
-          <h1 id="hero-title">Know when the<br><span>camera is wrong.</span></h1>
-          <p class="story-overline">INDEPENDENT UAV PERCEPTION RESEARCH</p>
-          <p class="hero-deck">A drone shouldn't confidently trust the wrong landing-pad location. I'm researching when its camera prediction should be accepted—or questioned.</p>
-          <div class="actions"><a class="button primary signature-button" href="/prototype/">Try the working prototype</a><a class="button secondary" href="#question">The research question</a><a class="hero-explore" href="#camera-preview">Explore the images</a></div>
-          <p class="hero-scope">Research on recorded images. No flight-safety claim or real-world controller-tuning claim.</p>
+          <h1 id="hero-title" aria-live="polite">Landing Vision</h1>
+          <p class="hero-deck">Know when the camera is wrong.</p>
+          <div class="actions"><a class="button primary signature-button" href="/camera-lab/">Open Camera Lab</a><a class="button secondary" href="#question">Explore Research</a></div>
+          <div class="scene-controls" hidden>
+            <button type="button" aria-label="Previous scene" data-direction="-1"></button>
+            <button type="button" aria-label="Landing Vision" aria-pressed="true"></button>
+            <button type="button" aria-label="Failure Atlas" aria-pressed="false"></button>
+            <button type="button" aria-label="Research Archive" aria-pressed="false"></button>
+            <button type="button" aria-label="Next scene" data-direction="1"></button>
+          </div>
         </div>
         <figure class="home-film-hero">
           <div class="home-film-hero__screen">
@@ -58,7 +57,7 @@
             </video>
             <button class="home-film-toggle" type="button" data-film-toggle hidden aria-label="Pause video">Pause</button>
           </div>
-          <figcaption>NASA Armstrong footage; flight context, not AegisLand experiment data. <a href="https://images.nasa.gov/details/AFRC-2023-14003-01_Alta_X_First_Mission_Jay1">Source ↗</a></figcaption>
+          <figcaption><span>NASA Armstrong footage</span> <a href="https://images.nasa.gov/details/AFRC-2023-14003-01_Alta_X_First_Mission_Jay1">Source ↗</a></figcaption>
         </figure>
       </div>
     </section>
@@ -66,14 +65,14 @@
     <section class="story-question-section" id="question" aria-labelledby="question-title">
       <figure class="question-media"><img src="/media/acero-uav-landing.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="NASA ACERO multirotor above a landing pad; research context, not AegisLand experiment data."><figcaption>NASA ACERO photograph; research context, not AegisLand experiment data. <a href="https://images.nasa.gov/details/ACD24-0180-037">Source ↗</a></figcaption></figure>
       <div class="wrap story-question-grid">
-        <div><h2 id="question-title">Can a drone recognize when its landing-pad detection is wrong?</h2><p class="story-soft">Know when to trust a landing-pad detection and when to hold it back.</p></div>
+        <div><h2 id="question-title">Can a drone recognize when its landing-pad detection is wrong?</h2><p class="story-soft">A detector can find the pad and still rank a wrong location first.</p></div>
         <div class="story-hypothesis"><p class="story-label">THE HYPOTHESIS</p><p>A confidence-based check can reduce accepted wrong landing-pad locations on new camera data without rejecting nearly every detection.</p><small>Still a hypothesis. The independent camera test has not happened.</small></div>
       </div>
     </section>
 
     <section class="story-findings-section" id="findings" aria-labelledby="finding-title">
       <div class="wrap story-finding-grid">
-        <div><h2 id="finding-title">A correct box can exist.<br>The top box can still be wrong.</h2>
+        <div><h2 id="finding-title">Finding the pad is only half the problem.</h2>
           <p>In 86 reused test frames under occlusion, Phase 23 had a correct box somewhere in 43 views, but its top-confidence box was correct in only 23.</p>
           <p class="story-fine">Previously tested KIOS images, not an independent sample. The 86 frames came from just two source videos.</p>
           <a class="story-link" href="/confidence-audit/">Read the full confidence audit →</a></div>
@@ -88,7 +87,7 @@
     <section class="home-comparison-feature" id="camera-preview" aria-label="Interactive camera comparison">
       <div class="wrap">
         <div class="home-comparison" id="home-comparison" aria-labelledby="comparison-title">
-          <div class="comparison-heading"><h2 id="comparison-title">See how the camera predictions change.</h2><a href="/failure-atlas/">Full explorer →</a></div>
+          <div class="comparison-heading"><h2 id="comparison-title">Compare camera conditions.</h2><a href="/failure-atlas/">Full explorer →</a></div>
           <div class="home-condition-tabs" role="group" aria-label="Choose camera condition">
             <button type="button" data-home-condition="clean" aria-pressed="false" disabled>Clean</button><button type="button" data-home-condition="blur" aria-pressed="false" disabled>Blur</button><button type="button" data-home-condition="low_light" aria-pressed="false" disabled>Low light</button><button type="button" data-home-condition="noise" aria-pressed="false" disabled>Noise</button><button type="button" data-home-condition="occlusion" aria-pressed="true" disabled>Occlusion</button><button type="button" data-home-condition="mixed" aria-pressed="false" disabled>Mixed</button>
           </div>
@@ -115,7 +114,7 @@
           <button class="home-film-toggle" type="button" data-film-toggle hidden aria-label="Pause video">Pause</button>
           <figcaption>NASA Ames wind-tunnel footage; research context, not AegisLand experiment data. <a href="https://images.nasa.gov/details/ARC-20191204-AAV3241-Multirotor-WindTunnel-TestRun-NASAWeb">Source ↗</a></figcaption>
         </figure>
-        <div class="story-film-card"><h2>Don't guess when<br>the view gets hard.</h2><p>Score the best detection, accept or abstain, then measure mistakes and coverage on separate camera sessions.</p><a href="https://github.com/suhaslord/uav-safety-research/blob/main/PROJECT_SHOWCASE.md">Read the simple research summary →</a></div>
+        <div class="story-film-card"><h2>When the view changes.</h2><p>Score the best detection, accept or abstain, then measure mistakes and coverage on separate camera sessions.</p><a href="https://github.com/suhaslord/uav-safety-research/blob/main/PROJECT_SHOWCASE.md">Read the research summary →</a></div>
       </div>
     </section>
 
@@ -129,9 +128,9 @@
     </section>
 
     <section class="story-archive-section" id="evidence" aria-labelledby="archive-title"><div class="wrap story-archive-row">
-      <div><h2 id="archive-title">The work behind the story.</h2><p>Every test—including unsuccessful ones—stays public and reproducible. A detector score is not a calibrated probability of a safe landing; this project is not a flight-safety claim.</p></div>
-      <div class="story-archive-links"><a href="/prototype/">Working prototype →</a><a href="/failure-atlas/">Failure Atlas →</a><a href="/reproduce/">Reproduce the data →</a><a href="/phases/">Research archive →</a><a href="https://github.com/suhaslord/uav-safety-research">GitHub source →</a></div>
-    </div><div class="wrap"><details class="story-legacy-details"><summary>Earlier simulator and motor-fault studies</summary><p>Model VASE's frozen Phase 22 simulator record, Phase 23 paired detector work, and H1/H2 motor-fault studies are separate supporting experiments; they do not verify the camera hypothesis. 24/24 source replay metric cells matched, with 860 within-model stress pairs in the archive.</p><p>Phase 22 model fit: RMSE R² 0.8319, MAE R² 0.7744, stable-sign accuracy 100%. Phase 23 paired camera evidence remains retrospective. No flight-safety claim or controller-tuning claim.</p><p><a href="/model-vase/">Model VASE archive →</a> · <a href="/fdi-results/">Motor-fault work →</a> · <a href="/phases/phase22/">Phase 22 record →</a> · <a href="/phases/phase23/">Phase 23 record →</a></p></details></div></section>
+      <div><h2 id="archive-title">Research archive.</h2><p>Every test—including unsuccessful ones—stays public and reproducible. A detector score is not a calibrated probability of a safe landing; this project is not a flight-safety claim.</p></div>
+      <div class="story-archive-links"><a href="/camera-lab/">Camera Lab →</a><a href="/failure-atlas/">Failure Atlas →</a><a href="/reproduce/">Reproduce the data →</a><a href="/phases/">Research archive →</a><a href="https://github.com/suhaslord/uav-safety-research">GitHub source →</a></div>
+    </div><div class="wrap"><p class="hero-scope">Research on recorded images. No flight-safety claim or real-world controller-tuning claim.</p><details class="story-legacy-details"><summary>Earlier simulator and motor-fault studies</summary><p>Model VASE's frozen Phase 22 simulator record, Phase 23 paired detector work, and H1/H2 motor-fault studies are separate supporting experiments; they do not verify the camera hypothesis. 24/24 source replay metric cells matched, with 860 within-model stress pairs in the archive.</p><p>Phase 22 model fit: RMSE R² 0.8319, MAE R² 0.7744, stable-sign accuracy 100%. Phase 23 paired camera evidence remains retrospective. No flight-safety claim or controller-tuning claim.</p><p><a href="/model-vase/">Model VASE archive →</a> · <a href="/fdi-results/">Motor-fault work →</a> · <a href="/phases/phase22/">Phase 22 record →</a> · <a href="/phases/phase23/">Phase 23 record →</a></p></details></div></section>
   </main>
   <footer class="footer home-footer"><p>AegisLand · Independent research · Benchmark-only evidence</p><div class="footer-links"><a href="#question">Question</a><a href="/confidence-audit/">Confidence audit</a><a href="/failure-atlas/">Failure Atlas</a><a href="/phases/">Archive</a><a href="/reproduce/">Reproduce</a><a href="https://github.com/suhaslord/uav-safety-research">GitHub</a></div></footer>
 </body>

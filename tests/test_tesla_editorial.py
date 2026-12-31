@@ -1,5 +1,6 @@
 """The editorial refresh cannot displace AegisLand's evidence or controls."""
 from pathlib import Path
+import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,12 @@ def test_editorial_sheet_loads_last_only_where_intended():
         assert sources.count("/tesla-editorial.css?v=1") == 1, page
 
 
+def test_camera_lab_and_legacy_links_open_the_same_tool():
+    rules = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))["rewrites"]
+    for route in ("/camera-lab", "/camera-lab/", "/prototype", "/prototype/"):
+        assert {"source": route, "destination": "/prototype.html"} in rules
+
+
 def test_original_media_and_interactions_are_preserved():
     home = (SITE / "index.html").read_text(encoding="utf-8")
     demo = (SITE / "prototype.html").read_text(encoding="utf-8")
@@ -22,7 +29,7 @@ def test_original_media_and_interactions_are_preserved():
         "/film/evaluation-nasa-clip.mp4",
         'id="home-comparison"',
         'id="camera-preview"',
-        'href="/prototype/"',
+        'href="/camera-lab/"',
         "NASA Armstrong footage",
         "not AegisLand experiment data",
         "No independent Phase 26 dataset has passed admission",

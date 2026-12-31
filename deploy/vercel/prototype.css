@@ -103,3 +103,47 @@ body.prototype-page :is(h1,h2,h3){font-family:inherit!important;letter-spacing:-
 body.prototype-page .primary-link{background:var(--blue)!important;border:1px solid var(--blue)!important;color:#fff!important;border-radius:999px!important}
 body.prototype-page .primary-link:hover{background:#0a569b!important;border-color:#0a569b!important}
 body.prototype-page .eyebrow{color:var(--blue)!important}
+
+/* Camera Lab */
+#demo {padding:0 0 72px!important;background:white!important}
+#demo .wrap {max-width:1200px!important;width:calc(100% - 96px)!important;margin:auto}
+#demo .lab-heading {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:42px 0 30px!important}
+#demo #demo-title {font-size:clamp(36px,4vw,52px)!important;line-height:1.1!important;margin:0!important;text-align:left;letter-spacing:-.04em!important}
+#demo .lab-heading p,#demo .model-comparison p {font-size:15px!important;line-height:1.5!important;color:#5c5e62!important;margin:8px 0 0!important}
+#demo .lab-actions {display:flex;align-items:center;gap:24px;flex-shrink:0}
+#demo .lab-actions a {color:#171a20;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#demo #export-results {padding:0 28px;min-height:44px;color:white!important;background:#3457b1!important;font-weight:600;border:0;border-radius:4px;cursor:pointer}
+#demo #export-results:hover {background:#244395!important}
+#demo #export-results:disabled {opacity:.5;cursor:wait}
+#demo .control-bar {display:grid!important;grid-template-columns:1fr 1fr 1.35fr;gap:32px;align-items:center;padding:22px 24px!important;background:#f4f4f4!important;border:0!important;box-shadow:none!important}
+#demo .control-bar select {height:44px;background:white!important;color:#171a20!important;font-size:15px!important;border-radius:4px!important}
+#demo .control-bar label {font-size:14px!important;color:#393c41!important}
+#demo .threshold-note {margin:12px 0 24px!important;font-size:13px!important}
+#demo .demo-layout {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(350px,1fr);gap:42px;align-items:start}
+#demo :is(.decision-card,.summary,.visual-card) {border:none!important;box-shadow:none!important;padding:0!important}
+#demo .decision-card {margin-top:28px}
+#demo .visual-head {padding:0 0 12px!important}
+#demo .frame-image {border-radius:6px}
+#demo .model-comparison,#demo .summary {margin:64px 0 0!important;border-top:1px solid #ddd!important;border-radius:0!important;padding-top:40px!important}
+#demo .model-comparison h2 {font-size:clamp(28px,3vw,38px)!important;letter-spacing:-.04em!important;margin:0!important}
+#demo .model-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+#demo .model-pair figure {min-width:0;margin:0}
+#demo .model-pair figcaption {font-size:19px;font-weight:600;color:#171a20;margin-bottom:12px}
+#demo .paired-scene {position:relative;overflow:hidden;border-radius:6px;background:#f4f4f4}
+#demo .paired-scene img {width:100%;display:block;height:auto}
+#demo .paired-box {position:absolute;border:3px solid #3e6ae1;box-shadow:0 0 0 1px white}
+@media(max-width:850px){
+  #demo .wrap {width:calc(100% - 40px)!important}
+  #demo .lab-heading {align-items:start;flex-direction:column;padding:26px 0 20px!important;gap:14px}
+  #demo .lab-actions {flex-direction:row-reverse}
+  #demo .control-bar {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px!important}
+  #demo .control-group {min-width:0}
+  #demo .control-bar select {width:100%;min-width:0;font-size:14px!important;padding-inline:8px!important}
+  #demo .threshold-field {grid-column:1/-1}
+  #demo .demo-layout {grid-template-columns:minmax(0,1fr);gap:12px}
+  #demo .model-comparison,#demo .summary {margin-top:40px!important;padding-top:30px!important}
+}
+@media(max-width:580px){
+  #demo .model-pair {grid-template-columns:minmax(0,1fr)}
+  #demo .lab-heading p {max-width:34ch}
+}

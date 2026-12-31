@@ -14,6 +14,13 @@ try {
   await page.goto(base, { waitUntil: 'load' });
   assert.equal(await page.locator('[data-home-film]').evaluateAll(videos =>
     videos.length === 2 && videos.every(video => !video.autoplay && video.paused)), true);
+  for (const target of ['/failure-atlas/', '/phases/', '/camera-lab/']) {
+    await page.locator('.scene-controls [data-direction="1"]').click();
+    assert.equal(await page.locator('#top .primary').getAttribute('href'), target);
+    if (target !== '/camera-lab/') {
+      await page.locator('.scene-photo').evaluate(photo => photo.decode());
+    }
+  }
   await page.locator('#mobileMenuToggle').click();
   await page.waitForFunction(() => document.activeElement?.classList.contains('mobile-menu-close'));
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -66,7 +73,7 @@ try {
   await media.close();
 
   const prototype = await browser.newPage({ viewport: { width: 375, height: 667 } });
-  await prototype.goto(`${base}/prototype/`);
+  await prototype.goto(`${base}/camera-lab/`);
   const menu = prototype.locator('.tesla-page-menu');
   const toggle = menu.locator('summary');
   const headerBox = await prototype.locator('[data-tesla-header]').boundingBox();
@@ -79,6 +86,24 @@ try {
   await toggle.click();
   await prototype.locator('main a').first().focus();
   assert.equal(await menu.evaluate(el => el.open), false);
+  await prototype.locator('#condition-select').selectOption('blur');
+  await prototype.locator('#cutoff').press('ArrowRight');
+  await prototype.locator('#next-frame').click();
+  const frame = await prototype.locator('#frame-label').innerText();
+  const sources = await prototype.locator('.paired-scene img').evaluateAll(images => images.map(img => img.src));
+  assert.equal(sources.length, 2);
+  assert.ok(sources.every(src => src.endsWith('/blur/' + frame)));
+  const download = prototype.waitForEvent('download');
+  await prototype.locator('#export-results').click();
+  const csv = fs.readFileSync(await (await download).path(), 'utf8');
+  const rows = csv.trim().split(/\r?\n/).slice(1).map(line => line.split(','));
+  assert.equal(rows.length, 172);
+  assert.equal(new Set(rows.map(row => row[0] + row[1])).size, 172);
+  for (const [, , condition, cutoff, score, decision] of rows) {
+    assert.equal(condition, 'blur');
+    assert.equal(cutoff, '0.55');
+    assert.equal(decision, Number(score) >= Number(cutoff) ? 'accept' : 'abstain');
+  }
   await prototype.close();
   console.log('PASS prototype header alignment and menu dismissal');
 

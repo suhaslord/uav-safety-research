@@ -601,7 +601,7 @@ html body.research-workspace.home-workspace.home-evidence-led .footer-links a { 
     padding: 48px 20px 128px;
   }
   html body.research-workspace.home-workspace.home-evidence-led #top h1 { font-size: clamp(36px, 8vw, 52px) !important; }
-  html body.research-workspace.home-workspace.home-evidence-led .home-film-hero video { object-position: 72% center; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-film-hero video { object-position: 58% center; }
   html body.research-workspace.home-workspace.home-evidence-led #top .story-overline { font-size: 10px !important; }
   html body.research-workspace.home-workspace.home-evidence-led #top .hero-deck { max-width: 44ch !important; font-size: 15px !important; }
   html body.research-workspace.home-workspace.home-evidence-led #top .actions { grid-template-columns: 1fr; max-width: 340px; gap: 10px !important; }
@@ -645,4 +645,76 @@ html body.research-workspace.home-workspace.home-evidence-led .footer-links a { 
 @media (prefers-reduced-motion: reduce) {
   html:has(body.home-evidence-led) { scroll-behavior: auto; }
   html body.research-workspace.home-workspace.home-evidence-led * { transition: none !important; }
+}
+
+/* Full-screen flight deck */
+html body.home-evidence-led #main { padding-top: 0 !important; }
+html body.home-evidence-led #top { padding: 0 !important; }
+html body.home-evidence-led #top .evidence-hero__copy {
+  min-height: max(560px,100svh); padding: clamp(98px,12vh,148px) 24px 22px;
+}
+html body.home-evidence-led #top #hero-title {
+  font: 550 clamp(48px,4.3vw,64px)/1.06 "Helvetica Neue",Arial,sans-serif !important;
+  letter-spacing: -.045em !important; text-shadow: none;
+}
+html body.research-workspace.home-workspace.home-evidence-led #top .evidence-hero__copy .hero-deck {
+  margin: 10px auto 0 !important; max-width: 40ch !important;
+  font-size: clamp(18px,1.6vw,24px) !important; font-weight: 500 !important;
+  letter-spacing: -.025em; line-height: 1.25 !important;
+}
+html body.home-evidence-led #top .actions { width: min(544px,100%); padding-top: 80px; }
+html body.research-workspace.home-workspace.home-evidence-led #top .actions .button { font: 600 14px/1.25 Arial,sans-serif !important; }
+html body.home-evidence-led #top .home-film-hero__screen::after {
+  background: linear-gradient(180deg,rgba(6,24,48,.6),rgba(13,37,67,.31) 27%,transparent 49%,rgba(0,0,0,.06) 64%,rgba(5,12,22,.6));
+}
+#top .scene-photo { position:absolute; inset:0; width:100%;height:100%;object-fit:cover; }
+#top .scene-controls:not([hidden]) {
+  display:flex; align-items:center; justify-content:center; margin-top:16px; pointer-events:auto;
+}
+#top .scene-controls button {
+  display:grid; place-items:center; padding:0; margin:0; border:0; background:transparent;
+  width:32px; min-width:0; height:44px; cursor:pointer; color:white;
+}
+#top .scene-controls button[aria-pressed]::before {
+  content:""; width:9px; height:9px; background:currentColor; border-radius:50%; opacity:.45;
+}
+#top .scene-controls button[aria-pressed=true]::before,
+#top .scene-controls button:hover::before { opacity:1; }
+#top .scene-controls button[data-direction] {
+  position:absolute; top:50%; left:28px; width:44px; background:#171a2066; border-radius:4px;
+}
+#top .scene-controls button[data-direction="1"] { left:auto; right:28px; }
+#top .scene-controls button[data-direction]::before {
+  content:""; width:10px; height:10px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(135deg);
+}
+#top .scene-controls button[data-direction="1"]::before { transform:rotate(-45deg); }
+html body.home-evidence-led #top .home-film-hero figcaption { bottom:22px; left:32px; }
+html body.home-evidence-led #top .home-film-hero figcaption a { margin-left:6px; }
+html body.home-evidence-led #top .home-film-toggle { min-width:64px; bottom:22px; }
+html body.home-evidence-led #top [hidden] { display:none !important; }
+html body.home-evidence-led #main .story-question-section { min-height: 92svh; }
+html body.home-evidence-led #main .story-question-grid { min-height: max(640px,92svh); }
+html body.home-evidence-led #main .hero-scope { color:#5c5e62; font-size:13px; }
+html body.home-evidence-led.home-workspace .site-header { transition:background .24s ease; }
+html body.home-evidence-led.home-workspace .site-header .vase-brand__type strong {
+  font-size:15px!important; letter-spacing:.28em!important;
+}
+html body.home-evidence-led.home-workspace .site-header .vase-brand__type small,
+html body.home-evidence-led.home-workspace .site-header .brand img { display:none!important; }
+html body.home-evidence-led.home-workspace.research-workspace:not(.past-hero) .site-header {
+  background:transparent!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+}
+html body.home-evidence-led.home-workspace.research-workspace:not(.past-hero) .site-header :is(a,strong),
+html body.home-evidence-led.home-workspace.research-workspace:not(.past-hero) #mobileMenuToggle { color:white!important; }
+html body.home-evidence-led.home-workspace.research-workspace:not(.past-hero) #mobileMenuToggle { background:#263d5744!important; }
+@media(max-width:768px) {
+  html body.home-evidence-led #top .evidence-hero__copy { padding:clamp(76px,11svh,104px) 16px 54px; }
+  html body.home-evidence-led #top #hero-title {font-size:clamp(36px,10.5vw,48px)!important}
+  html body.research-workspace.home-workspace.home-evidence-led #top .evidence-hero__copy .hero-deck {font-size:17px!important}
+  html body.research-workspace.home-workspace.home-evidence-led #top .actions {max-width:440px;grid-template-columns:1fr 1fr!important; gap:10px!important}
+  html body.research-workspace.home-workspace.home-evidence-led #top .actions .button {padding:12px 4px!important;font-size:13px!important; min-height:44px!important}
+  #top .scene-controls button[data-direction] {position:static!important; background:none; }
+  #top .scene-controls {margin-top:6px!important}
+  html body.home-evidence-led #top .home-film-hero figcaption {bottom:10px;left:18px;max-width:calc(100% - 110px);font-size:10px}
+  html body.home-evidence-led #top .home-film-toggle {bottom:10px;right:16px}
 }

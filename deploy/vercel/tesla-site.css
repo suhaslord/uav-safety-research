@@ -560,3 +560,18 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode] footer a { 
 @media (prefers-reduced-motion: reduce) {
   html body.tesla-site[data-site-presentation="tesla"][data-site-mode] :is(a, button, details) { transition: none !important; }
 }
+
+html body.tesla-site[data-site-mode] [data-tesla-header] .vase-brand :is(img,small) {
+  display: none !important;
+}
+html body.tesla-site[data-site-mode] [data-tesla-header] :is(.vase-brand,.brand) strong {
+  font: 700 15px/1.2 Arial, sans-serif !important;
+  letter-spacing: .28em !important;
+  color: #171a20 !important;
+}
+@media (max-width: 600px) {
+  html body.tesla-site[data-site-mode] [data-tesla-header] :is(.vase-brand,.brand) strong {
+    font-size: 12px !important;
+    letter-spacing: .19em !important;
+  }
+}
