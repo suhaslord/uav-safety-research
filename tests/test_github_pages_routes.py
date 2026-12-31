@@ -24,6 +24,10 @@ def test_pages_layers_live_atlas_labels_without_changing_source(tmp_path, base):
     original = (ROOT / "deploy/vercel/failure-atlas.js").read_bytes()
     output = tmp_path / "site"
     pages.build(output, base)
+    camera = (output / "prototype.js").read_text(encoding="utf-8")
+    assert f"'{base}/media/phase25/'+record.condition+'/'+record.frame" in camera
+    assert f"'{base}/media/phase25/'+condition+'/'+frame" in camera
+    assert "image.naturalWidth+'/'+image.naturalHeight" in camera
     live = (output / "failure-atlas.js").read_text(encoding="utf-8")
     frozen = (output / "failure-atlas-frozen.js").read_text(encoding="utf-8")
     assert f"{base}/failure-atlas-frozen.js?v=8" in live

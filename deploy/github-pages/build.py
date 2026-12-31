@@ -55,8 +55,9 @@ def build(output, base_path):
         text = text.replace('https://aegisland-research-cockpit.vercel.app', origin)
         if base:
             if file.suffix != '.css':
-                text = re.sub(r'''(["'`])/(?!/)(?=[A-Za-z0-9?#]|["'`])''',
-                              lambda match: match[1] + base + '/', text)
+                # Preserve separators in concatenated filenames and CSS aspect ratios.
+                text = re.sub(r'''(\+\s*["'`]/["'`]\s*\+)|(["'`])/(?!/)(?=[A-Za-z0-9?#]|["'`])''',
+                              lambda match: match[1] or match[2] + base + '/', text)
             # CSS strings also contain visible punctuation such as content: '/'.
             # Only url() values are paths in a stylesheet.
             text = re.sub(r'''(url\(\s*["']?)/(?!/)''',
