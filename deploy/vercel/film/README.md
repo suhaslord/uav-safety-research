@@ -1,6 +1,6 @@
 # Context footage
 
-`aerocast-flight.mp4` is a silent 12-second excerpt (00:45–00:57) of NASA Armstrong's **NASA Armstrong Supports Wind Study**, asset `AFRC-2023-14003-01_Alta_X_First_Mission_Jay1`. The accompanying poster comes from 00:50 of the same footage.
+`aerocast-flight.mp4` and `aerocast-flight.webm` are silent 12-second 1080p excerpts (00:57–01:03 in 0.5× slow motion) of NASA Armstrong's **NASA Armstrong Supports Wind Study**, asset `AFRC-2023-14003-01_Alta_X_First_Mission_Jay1`. The accompanying 1080p poster comes from 00:59.5 of the same footage.
 
 - Source: https://images.nasa.gov/details/AFRC-2023-14003-01_Alta_X_First_Mission_Jay1
 - Asset list: https://images-assets.nasa.gov/video/AFRC-2023-14003-01_Alta_X_First_Mission_Jay1/collection.json

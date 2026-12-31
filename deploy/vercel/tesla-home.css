@@ -176,7 +176,7 @@ html body.research-workspace.home-workspace.home-evidence-led .home-film-hero__s
 }
 html body.research-workspace.home-workspace.home-evidence-led .home-film-hero video {
   object-position: center 48%;
-  filter: saturate(.68) contrast(1.06) brightness(.9);
+  filter: saturate(.92) contrast(1.04) brightness(.96);
 }
 html body.research-workspace.home-workspace.home-evidence-led .home-film-hero__screen::after,
 html body.research-workspace.home-workspace.home-evidence-led .question-media::after,
@@ -626,11 +626,11 @@ html body.research-workspace.home-workspace.home-evidence-led .footer-links a { 
   html body.research-workspace.home-workspace.home-evidence-led .story-data-compare > div { padding: 4px 14px; }
   html body.research-workspace.home-workspace.home-evidence-led .story-data-compare strong { font-size: clamp(40px, 11vw, 56px); }
   html body.research-workspace.home-workspace.home-evidence-led .home-model { padding: 14px; }
-  html body.research-workspace.home-workspace.home-evidence-led .home-case-metrics dt { font-size: 9px; letter-spacing: 0; text-transform: none; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-case-metrics dt { font-size: 11px; letter-spacing: 0; text-transform: none; }
   html body.research-workspace.home-workspace.home-evidence-led .home-case-metrics dd { font-size: 18px; }
   html body.research-workspace.home-workspace.home-evidence-led .home-model-pair { gap: 12px !important; }
   html body.research-workspace.home-workspace.home-evidence-led .home-model__head { align-items: flex-start; }
-  html body.research-workspace.home-workspace.home-evidence-led .home-model__head > span { font-size: 9px; }
+  html body.research-workspace.home-workspace.home-evidence-led .home-model__head > span { font-size: 10px; }
   html body.research-workspace.home-workspace.home-evidence-led .home-comparison__legend label { margin-left: 0; }
   html body.research-workspace.home-workspace.home-evidence-led .story-film-card { padding: 56px 20px 144px; min-height: 700px; }
   html body.research-workspace.home-workspace.home-evidence-led .story-film-card > a { padding-inline: 16px; font-size: 13px; }
