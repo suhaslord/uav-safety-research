@@ -80,14 +80,15 @@
     };
     dialog.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
     let opener;
+    const isArchive = /^\/phases\/?$/.test(location.pathname);
     const open = event => {
       opener = event.currentTarget;
-      setMode('browse');
+      setMode(isArchive ? 'compare' : 'browse');
       search.value = '';
       filter();
       dialog.showModal();
       document.documentElement.classList.add('phase-explorer-open');
-      search.focus();
+      (isArchive ? dialog.querySelector('#compareFirst') : search).focus();
     };
     dialog.querySelector('.explorer-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
@@ -97,7 +98,7 @@
       const button = document.createElement('button');
       button.className = 'phase-explorer-trigger';
       button.type = 'button';
-      button.textContent = /^\/phases\/?$/.test(location.pathname) ? 'Compare phases' : 'Browse phases';
+      button.textContent = isArchive ? 'Compare phases' : 'Browse phases';
       button.setAttribute('aria-haspopup', 'dialog');
       button.addEventListener('click', open);
       header.append(button);

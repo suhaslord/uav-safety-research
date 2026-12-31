@@ -85,7 +85,7 @@ const server = http.createServer(async (req, res) => {
     return sendFile(res, path.join(deployRoot, 'failure-atlas.js'));
   }
   if (/^\/failure-atlas\/?$/i.test(p)) {
-    return sendFile(res, path.join(deployRoot, 'failure-atlas.html'));
+    return sendFile(res, path.join(deployRoot, 'failure-atlas-current.html'));
   }
   if (/^\/reproduce\/?$/i.test(p)) {
     return sendFile(res, path.join(deployRoot, 'reproduce.html'));

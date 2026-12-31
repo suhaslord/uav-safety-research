@@ -41,21 +41,26 @@
         }
         menu.append(summary, nav);
         header.append(menu);
-        nav.addEventListener('click', event => {
-          if (event.target.closest('a')) menu.open = false;
-        });
-        const dismissOutside = event => {
-          if (menu.open && !menu.contains(event.target)) menu.open = false;
-        };
-        document.addEventListener('pointerdown', dismissOutside);
-        document.addEventListener('focusin', dismissOutside);
-        menu.addEventListener('keydown', event => {
-          if (event.key === 'Escape') { menu.open = false; summary.focus(); }
-        });
-        window.matchMedia('(min-width: 981px)').addEventListener('change', event => {
-          if (event.matches) menu.open = false;
-        });
       }
+    }
+
+    const menu = header.querySelector('details.tesla-page-menu, details.mobile-menu');
+    if (menu) {
+      const summary = menu.querySelector('summary');
+      menu.addEventListener('click', event => {
+        if (event.target.closest('a')) menu.open = false;
+      });
+      const dismissOutside = event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      };
+      document.addEventListener('pointerdown', dismissOutside);
+      document.addEventListener('focusin', dismissOutside);
+      menu.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { menu.open = false; summary.focus(); }
+      });
+      window.addEventListener('resize', () => {
+        if (menu.open && !menu.getClientRects().length) menu.open = false;
+      });
     }
   }
 

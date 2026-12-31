@@ -82,6 +82,34 @@ try {
   await prototype.close();
   console.log('PASS prototype header alignment and menu dismissal');
 
+  const archive = await browser.newPage();
+  for (const width of [390, 1440]) {
+    await archive.setViewportSize({ width, height: 844 });
+    await archive.goto(`${base}/phases/`, { waitUntil: 'domcontentloaded' });
+    await archive.locator('.phase-explorer-trigger').click();
+    await archive.locator('#compareFirst').waitFor({ state: 'visible' });
+    assert.equal(await archive.evaluate(() => document.activeElement.id), 'compareFirst');
+    await archive.locator('#compareSecond').selectOption('phase2');
+    await archive.locator('#phaseExplorer [data-mode="browse"]').click();
+    await archive.locator('#phaseQuickSearch').waitFor({ state: 'visible' });
+    await archive.keyboard.press('Escape');
+    for (const link of await archive.locator('.archive-current a').all()) {
+      await link.click({ trial: true });
+    }
+  }
+  await archive.close();
+
+  const mobileAtlas = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mobileAtlas.goto(`${base}/failure-atlas/`, { waitUntil: 'domcontentloaded' });
+  const atlasMenu = mobileAtlas.locator('header details');
+  await atlasMenu.locator('summary').click();
+  await atlasMenu.locator('a').first().focus();
+  await mobileAtlas.keyboard.press('Escape');
+  assert.equal(await atlasMenu.evaluate(el => el.open), false);
+  assert.equal(await atlasMenu.locator('summary').evaluate(el => el === document.activeElement), true);
+  await mobileAtlas.close();
+  console.log('PASS archive comparison, link access and Atlas menu dismissal');
+
   const atlas = await browser.newPage();
   const frozen = await atlas.request.get(`${base}/failure-atlas-frozen.js?v=8`);
   assert.equal(frozen.status(), 200);
