@@ -96,10 +96,40 @@
     const tool = /\/failure-atlas\/?$/.test(pathname);
     const firstMount = !hero.dataset.teslaHero;
     if (firstMount) hero.dataset.teslaHero = tool ? 'tool' : 'photo';
+    const heading = hero.querySelector('h1');
+    let cover = hero.querySelector('#chapter-cover');
+    if (!tool && heading && !cover) {
+      cover = document.createElement('div');
+      cover.id = 'chapter-cover';
+      const phase = pathname.match(/\/phases\/phase(\w+)/);
+      if (phase && !/^phase\s/i.test(heading.textContent.trim())) {
+        const label = document.createElement('span');
+        label.textContent = `Phase ${phase[1].toUpperCase()}`;
+        cover.append(label);
+      }
+      cover.append(heading);
+      const media = hero.querySelector('.vase-hero__media, .tesla-hero-credit');
+      if (media) cover.append(media);
+      const actions = document.createElement('div');
+      actions.className = 'chapter-actions';
+      const read = document.createElement('a');
+      read.href = '#chapter-brief';
+      read.textContent = hero.matches('.archive-hero') ? 'Browse Phases' : 'View Details';
+      const lab = document.createElement('a');
+      lab.href = '/camera-lab/';
+      lab.textContent = 'Camera Lab';
+      actions.append(read, lab);
+      cover.append(actions);
+      const brief = document.createElement('div');
+      brief.id = 'chapter-brief';
+      brief.tabIndex = -1;
+      hero.prepend(cover, brief);
+    }
+    const host = cover || hero;
     const phasePhoto = body.querySelector('.phase-editorial-photo');
     if (phasePhoto) {
       phasePhoto.classList.add('tesla-hero-media');
-      if (phasePhoto.parentElement !== hero) hero.append(phasePhoto);
+      if (phasePhoto.parentElement !== host) host.append(phasePhoto);
       hero.style.removeProperty('--site-hero-image');
       hero.querySelector('.tesla-hero-credit')?.remove();
     } else if (firstMount && !tool && !hero.querySelector('.vase-hero__media')) {
@@ -111,12 +141,13 @@
       source.href = `https://images.nasa.gov/details/${scene[1]}`;
       source.textContent = 'Source';
       caption.append(source);
-      hero.append(caption);
+      host.append(caption);
     }
     const explanation = body.querySelector('#understand-aegis');
     if (explanation && hero.nextElementSibling !== explanation) hero.after(explanation);
     const back = body.querySelector('.phase-detail__back');
     if (back && back.parentElement !== hero) hero.prepend(back);
+    if (cover && hero.firstElementChild !== cover) hero.prepend(cover);
     updateViewport();
   };
   let queued = false;

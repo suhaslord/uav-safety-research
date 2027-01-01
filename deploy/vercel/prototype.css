@@ -112,7 +112,7 @@ body.prototype-page .eyebrow{color:var(--blue)!important}
 #demo .lab-heading p,#demo .model-comparison p {font-size:15px!important;line-height:1.5!important;color:#5c5e62!important;margin:8px 0 0!important}
 #demo .lab-actions {display:flex;align-items:center;gap:24px;flex-shrink:0}
 #demo .lab-actions a {color:#171a20;text-decoration:underline;text-underline-offset:4px;font-size:14px}
-#demo #export-results {padding:0 28px;min-height:44px;color:white!important;background:#3457b1!important;font-weight:600;border:0;border-radius:4px;cursor:pointer}
+#demo #export-results {padding:0 28px;min-height:44px;color:white!important;background:#3e6ae1!important;font-weight:600;border:0;border-radius:4px;cursor:pointer}
 #demo #export-results:hover {background:#244395!important}
 #demo #export-results:disabled {opacity:.5;cursor:wait}
 #demo .control-bar {display:grid!important;grid-template-columns:1fr 1fr 1.35fr;gap:32px;align-items:center;padding:22px 24px!important;background:#f4f4f4!important;border:0!important;box-shadow:none!important}
@@ -146,4 +146,37 @@ body.prototype-page .eyebrow{color:var(--blue)!important}
 @media(max-width:580px){
   #demo .model-pair {grid-template-columns:minmax(0,1fr)}
   #demo .lab-heading p {max-width:34ch}
+}
+
+/* Place the recorded frame beside the controls without changing its coordinate system. */
+@media(min-width: 960px) {
+  #demo .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(370px, 1fr);
+    column-gap: 5vw;
+    max-width: 1560px !important;
+    padding-top: 44px;
+  }
+  #demo #prototype-app:not([hidden]), #demo .demo-layout { display: contents !important; }
+  #demo .lab-heading {
+    grid-area: 1 / 2;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 0 28px !important;
+  }
+  #demo .lab-actions { justify-content: space-between; }
+  #demo .visual-card { grid-area: 1 / 1 / 6; align-self: start; min-width: 0; }
+  #demo .control-bar { grid-area: 2 / 2; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  #demo .control-bar select { width: 100%; min-width: 0; }
+  #demo .threshold-field { grid-column: 1/-1; }
+  #demo .threshold-note { grid-area: 3 / 2; margin-bottom: 0 !important; }
+  #demo .decision-card { grid-area: 4 / 2; }
+  #demo :is(.model-comparison,.summary) { grid-column: 1/-1; }
+}
+@media(max-width: 959px) {
+  #demo .wrap:has(#prototype-app:not([hidden])) { display: flex; flex-direction: column; }
+  #demo #prototype-app:not([hidden]), #demo .demo-layout { display: contents !important; }
+  #demo .visual-card { order: -1; margin-bottom: 20px; }
+  #demo .lab-heading { order: -2; }
+  #demo .visual-head { padding-bottom: 6px !important; }
 }

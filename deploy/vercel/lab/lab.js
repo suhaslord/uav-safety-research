@@ -254,7 +254,7 @@
     if(restoreNotice)storageMessage(restoreNotice);
     // One entry action near the phase introduction; preserve all recorded content.
     const heading=main.querySelector('h1');
-    if(heading&&!document.body.classList.contains('home-workspace')){const a=document.createElement('a');a.href='#experiment-lab';a.className='lab-entry';a.textContent='Run an experiment';heading.parentElement.appendChild(a);const intro=document.createElement('a');intro.href='#understand-aegis';intro.className='lab-intro-link';intro.textContent='New here? Start with the explanation';heading.parentElement.appendChild(intro);}
+    if(heading&&!document.body.classList.contains('home-workspace')){const a=document.createElement('a');a.href='#experiment-lab';a.className='lab-entry';a.textContent='Run an experiment';const target=heading.closest('#chapter-cover')?.parentElement || heading.parentElement;target.appendChild(a);const intro=document.createElement('a');intro.href='#understand-aegis';intro.className='lab-intro-link';intro.textContent='New here? Start with the explanation';target.appendChild(intro);}
     if(location.hash==='#experiment-lab') section.scrollIntoView();
   }
   function drawChart(figure,data) {

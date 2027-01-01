@@ -575,3 +575,79 @@ html body.tesla-site[data-site-mode] [data-tesla-header] :is(.vase-brand,.brand)
     letter-spacing: .15em !important;
   }
 }
+
+/* Report covers keep the original research and navigation directly below the photograph. */
+html body.tesla-site [data-tesla-hero]:has(#chapter-cover) {
+  padding: 0 5% 56px !important;
+  background: #171a20 !important;
+  gap: 16px !important;
+}
+html body.tesla-site [data-tesla-hero]:has(#chapter-cover)::before { display:none !important; }
+html body.tesla-site #chapter-cover {
+  flex: none;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex !important;
+  align-items: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--site-viewport-width) !important;
+  max-width: none !important;
+  min-height: max(580px, calc(100svh - 112px));
+  padding: clamp(48px, 9svh, 110px) 24px 102px !important;
+  background: linear-gradient(#090e19a8, #090e1914 62%, #090e19a3), var(--site-hero-image, none) center / cover;
+}
+html body.tesla-site #chapter-cover > :is(span, h1, .chapter-actions) {
+  position: relative;
+  z-index: 2;
+}
+html body.tesla-site #chapter-cover > span { font-size: 17px; font-weight: 500; margin-bottom: 10px; }
+html body.tesla-site #chapter-cover h1 {
+  text-align: center !important;
+  text-wrap: balance;
+  margin: 0 auto 44px !important;
+  max-width: 1000px !important;
+  font-size: clamp(34px, 4.5vw, 66px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.04em !important;
+}
+html body.tesla-site #chapter-cover .chapter-actions {
+  display: flex;
+  gap: 16px;
+  width: min(536px,100%);
+  margin-top: auto;
+}
+html body.tesla-site #chapter-cover .chapter-actions a {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 44px;
+  background: white !important;
+  color: #171a20 !important;
+  border: none !important;
+  border-radius: 4px;
+  text-decoration: none !important;
+  line-height: 1.3;
+  font-size: 14px !important;
+  font-weight: 500;
+}
+html body.tesla-site #chapter-cover .chapter-actions a:first-child { background: #3e6ae1 !important; color: white !important; }
+html body.tesla-site #chapter-cover .chapter-actions a:hover { filter: brightness(.92); }
+#chapter-brief { scroll-margin-top: 128px; height: 12px; }
+@media(max-width:600px) {
+  html body.tesla-site #chapter-cover { padding: 52px 20px 142px !important; }
+  html body.tesla-site #chapter-cover .chapter-actions { flex-direction: column; gap: 10px; }
+}
+@media(min-width:901px) {
+  html body.tesla-site[data-site-mode="operate"] main > .intro {
+    display: grid !important;
+    grid-template-columns: 1.45fr 1fr !important;
+    align-items: center;
+    gap: 5vw !important;
+    width: 92% !important;
+    max-width: 1600px !important;
+    margin: auto !important;
+    padding: 5vw 0 !important;
+  }
+  html body.tesla-site[data-site-mode="operate"] main > .intro .intro-image { grid-area: 1 / 1; width: 100% !important; }
+}
