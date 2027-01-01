@@ -120,7 +120,10 @@ try {
           heroMediaFits: frames.map(frame => {
             const hero = frame.closest('[data-tesla-hero="photo"]');
             if (!hero) return null;
-            const media = frame.getBoundingClientRect(), surface = hero.getBoundingClientRect();
+            // The report continues below the photo. Check all four edges of the cover.
+            const cover = frame.closest('#chapter-cover') || hero;
+            const media = frame.getBoundingClientRect(), surface = cover.getBoundingClientRect();
+            if (Math.abs(media.left-surface.left)>=2 || Math.abs(media.top-surface.top)>=2) return false;
             return Math.abs(media.width-surface.width)<2 && Math.abs(media.height-surface.height)<2;
           }),
           // This smoke test owns only editorial/context photography. Dataset evidence
