@@ -447,7 +447,9 @@ def test_live_perception_panels_and_phase_reading_width_are_balanced() -> None:
 
     assert "width:min(1440px,calc(100% - 64px))" in current
     assert "grid-template-columns:minmax(0,1fr) minmax(0,1fr)" in current
-    assert ".perception-card__frame--square{aspect-ratio:16/9;width:100%" in current
+    assert ".perception-card__frame{position:relative;aspect-ratio:640/585;" in current
+    assert '/media/perception/kios_clean.jpg' in current
+    assert '/media/perception/synthetic_' not in current
     assert 'href="/phases/phase23/">Read Phase 23' in current
     assert 'href="/phases/phase24/">Open charts and results' in current
     assert "width:min(1280px,calc(100% - 48px))" in shared

@@ -231,7 +231,7 @@
         <div class="section-head">
           <p class="eyebrow">Two evidence tracks</p>
           <div>
-            <h2 id="understanding-title">From synthetic pixels to KIOS frames.</h2>
+            <h2 id="understanding-title">From simulation to recorded KIOS frames.</h2>
             <p class="copy">The old simulation record stays separate from the current detector benchmark.</p>
           </div>
         </div>
@@ -247,25 +247,25 @@
           </div>
         </details>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:32px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;margin-top:32px">
           <figure class="research-photo" style="margin:0">
             <div style="padding:16px;border:1px solid #e2e3e5;border-radius:8px;background:#fff">
-              <div style="font:700 13px Arial,Helvetica,sans-serif;margin-bottom:12px">BEFORE · SYNTHETIC INPUTS</div>
+              <div style="font:700 13px Arial,Helvetica,sans-serif;margin-bottom:12px">KIOS CAMERA CONDITIONS</div>
               <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
-                <img src="/media/perception/synthetic_clean.png" alt="Old clean synthetic landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px">
-                <img src="/media/perception/synthetic_blur.png" alt="Old blur synthetic landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px">
-                <img src="/media/perception/synthetic_low_light.png" alt="Old low-light synthetic landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px">
-                <img src="/media/perception/synthetic_occlusion.png" alt="Old occlusion synthetic landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px">
-                <img src="/media/perception/synthetic_mixed.png" alt="Old mixed synthetic landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px">
+                <img src="/media/perception/kios_clean.jpg" alt="Recorded clean KIOS landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:640/585;object-fit:contain;border-radius:4px">
+                <img src="/media/perception/kios_blur.jpg" alt="KIOS blur landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:640/585;object-fit:contain;border-radius:4px">
+                <img src="/media/perception/kios_low_light.jpg" alt="KIOS low-light landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:640/585;object-fit:contain;border-radius:4px">
+                <img src="/media/perception/kios_occlusion.jpg" alt="KIOS occlusion landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:640/585;object-fit:contain;border-radius:4px">
+                <img src="/media/perception/kios_mixed.jpg" alt="KIOS mixed-stress landing-pad test image" loading="lazy" decoding="async" style="width:100%;aspect-ratio:640/585;object-fit:contain;border-radius:4px">
               </div>
               <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px;font:600 12px Arial,Helvetica,sans-serif;color:#666;text-align:center"><span>Clean</span><span>Blur</span><span>Low light</span><span>Occlusion</span><span>Mixed</span></div>
             </div>
-            <figcaption><span class="research-photo__context">Earlier synthetic benchmark inputs</span><span class="research-photo__credit">Historical evidence only.</span></figcaption>
+            <figcaption><span class="research-photo__context">Published KIOS examples</span><span class="research-photo__credit">Blue boxes are source annotations.</span></figcaption>
           </figure>
 
           <figure class="research-photo" style="margin:0">
             <div style="padding:16px;border:1px solid #e2e3e5;border-radius:8px;background:#fff">
-              <div style="font:700 13px Arial,Helvetica,sans-serif;margin-bottom:5px">NOW · KIOS PROTECTED TEST</div>
+              <div style="font:700 13px Arial,Helvetica,sans-serif;margin-bottom:5px">KIOS PROTECTED TEST</div>
               <div style="font:12px Arial,Helvetica,sans-serif;color:#666;margin-bottom:12px">86 held-out frames · same split across conditions</div>
               <table style="width:100%;border-collapse:collapse;font:12px Arial,Helvetica,sans-serif">
                 <thead><tr><th style="text-align:left;padding:7px 5px;border-bottom:1px solid #ddd">Condition</th><th style="text-align:right;padding:7px 5px;border-bottom:1px solid #ddd">Precision</th><th style="text-align:right;padding:7px 5px;border-bottom:1px solid #ddd">Recall</th><th style="text-align:right;padding:7px 5px;border-bottom:1px solid #ddd">mAP50</th></tr></thead>

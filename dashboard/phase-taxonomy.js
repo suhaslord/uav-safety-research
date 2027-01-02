@@ -1,43 +1,46 @@
 (() => {
   'use strict';
 
-  // Bind the route immediately, before the legacy renderer's DOMContentLoaded handler.
-  // This makes Phase 10R render as its own native record instead of falling through
-  // the older phase1–phase10 route matcher and visually masquerading as Phase 10.
-  const routeMatch = location.pathname.match(/\/phases\/(phase(?:1|2|3|4|5|6|6b|7|8|9|10r?|11|12|13a|13b|13c|14|15|16|17|18|19|20|21|22|23|24|25))\/?$/i);
-  if (routeMatch) document.body.dataset.phase = routeMatch[1].toLowerCase();
+  // Site search needs the records without mounting the phase tools.
+  if (!document.currentScript?.hasAttribute('data-index-only')) {
+    // Bind the route immediately, before the legacy renderer's DOMContentLoaded handler.
+    // This makes Phase 10R render as its own native record instead of falling through
+    // the older phase1–phase10 route matcher and visually masquerading as Phase 10.
+    const routeMatch = location.pathname.match(/\/phases\/(phase(?:1|2|3|4|5|6|6b|7|8|9|10r?|11|12|13a|13b|13c|14|15|16|17|18|19|20|21|22|23|24|25))\/?$/i);
+    if (routeMatch) document.body.dataset.phase = routeMatch[1].toLowerCase();
 
-  // Every archive/detail template already loads this taxonomy before its phase runtime.
-  // Attach the final shared visual guardrail here so legacy, Phase 11, frozen detail,
-  // and the archive all receive the same interaction/readability layer.
-  if (!document.querySelector('link[data-aegis-phase-ui-consistency]')) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = '/phase-ui-consistency.css?v=1';
-    link.dataset.aegisPhaseUiConsistency = '';
-    document.head.appendChild(link);
-  }
+    // Every archive/detail template already loads this taxonomy before its phase runtime.
+    // Attach the final shared visual guardrail here so legacy, Phase 11, frozen detail,
+    // and the archive all receive the same interaction/readability layer.
+    if (!document.querySelector('link[data-aegis-phase-ui-consistency]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/phase-ui-consistency.css?v=1';
+      link.dataset.aegisPhaseUiConsistency = '';
+      document.head.appendChild(link);
+    }
 
-  // Older phase templates still carry the pre-redesign dark theme-color meta tag.
-  // Keep mobile browser chrome consistent with the actual light workspace without
-  // touching any scientific page content.
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.setAttribute('content', '#ffffff');
+    // Older phase templates still carry the pre-redesign dark theme-color meta tag.
+    // Keep mobile browser chrome consistent with the actual light workspace without
+    // touching any scientific page content.
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', '#ffffff');
 
-  // Keep the interactive runner on phase and archive pages. The home page stays
-  // focused on the answer and the current Failure Atlas work.
-  if (!document.body.classList.contains('home-workspace') && !document.querySelector('script[data-aegis-experiment-lab]')) {
-    const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = '/lab/lab.css?v=5';
-    document.head.appendChild(style);
-    const runner = document.createElement('script');
-    runner.src = '/lab/lab.js?v=10'; runner.dataset.aegisExperimentLab = '';
-    document.head.appendChild(runner);
-  }
-  if (!document.body.classList.contains('home-workspace') && !document.querySelector('script[data-aegis-current-data]')) {
-    const current = document.createElement('script');
-    current.src = '/lab/current-data.js?v=3'; current.dataset.aegisCurrentData = '';
-    document.head.appendChild(current);
+    // Keep the interactive runner on phase and archive pages. The home page stays
+    // focused on the answer and the current Failure Atlas work.
+    if (!document.body.classList.contains('home-workspace') && !document.querySelector('script[data-aegis-experiment-lab]')) {
+      const style = document.createElement('link');
+      style.rel = 'stylesheet'; style.href = '/lab/lab.css?v=5';
+      document.head.appendChild(style);
+      const runner = document.createElement('script');
+      runner.src = '/lab/lab.js?v=10'; runner.dataset.aegisExperimentLab = '';
+      document.head.appendChild(runner);
+    }
+    if (!document.body.classList.contains('home-workspace') && !document.querySelector('script[data-aegis-current-data]')) {
+      const current = document.createElement('script');
+      current.src = '/lab/current-data.js?v=3'; current.dataset.aegisCurrentData = '';
+      document.head.appendChild(current);
+    }
   }
 
   const categories = [

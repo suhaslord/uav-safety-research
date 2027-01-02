@@ -9,10 +9,10 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/tesla-site.css?v=1">
   <script defer src="/tesla-site.js?v=1"></script>
-  <link rel="stylesheet" href="/prototype.css?v=1">
+  <link rel="stylesheet" href="/prototype.css?v=2">
 <link rel="stylesheet" href="/aegisland-unified.css?v=1">
 <link rel="stylesheet" href="/tesla-editorial.css?v=1">
-<script defer src="/prototype.js?v=1"></script>
+<script defer src="/prototype.js?v=2"></script>
 </head>
 <body class="prototype-page">
 <a class="skip" href="#demo">Skip to camera controls</a>
@@ -22,57 +22,79 @@
 <section class="demo" id="demo" aria-labelledby="demo-title">
 <div class="wrap">
 <div class="lab-heading" data-tesla-hero="tool">
-  <div><h1 id="demo-title">Camera Lab</h1>
-  <p>Two detectors. Six camera conditions. The same 86 recorded frames.</p></div>
-  <div class="lab-actions">
-    <a href="/confidence-audit/">How it works</a>
-    <button type="button" id="export-results" disabled>Export CSV</button>
-  </div>
+  <h1 id="demo-title">Camera Lab</h1>
+  <p>Two detectors. Six conditions. The same 86 recorded frames.</p>
 </div>
-<div id="prototype-status" class="loading" role="status" aria-live="polite">Loading authenticated detector records…</div>
+<div id="prototype-status" class="loading" role="status" aria-live="polite">Loading recorded frames…</div>
 <div id="prototype-app" hidden>
-<div class="control-bar">
-<div class="control-group">
-<label for="model-select">Detector</label>
-<select id="model-select"><option value="phase23">Phase 23 detector</option><option value="baseline">Baseline detector</option></select>
-</div>
-<div class="control-group">
-<label for="condition-select">Camera condition</label>
-<select id="condition-select"><option value="clean">Clean</option><option value="blur">Blur</option><option value="low_light">Low light</option><option value="noise">Noise</option><option value="occlusion" selected>Occlusion</option><option value="mixed">Mixed</option></select>
-</div>
-<div class="control-group threshold-field">
-<label for="cutoff">Confidence cutoff <output id="cutoff-value" for="cutoff">0.50</output></label>
-<input id="cutoff" type="range" min="0.05" max="0.95" step="0.05" value="0.50" aria-describedby="threshold-note">
-</div>
-</div>
-<p class="threshold-note" id="threshold-note">Adjust the cutoff to see which predictions the detector would accept. This control is for exploring saved results, not for choosing or validating a real-world threshold.</p>
-<div class="demo-layout">
-<div class="visual-card">
-<div class="visual-head"><span id="frame-label">Archived camera image</span><span id="sequence-label">—</span></div>
-<div class="frame-image" id="frame-image">
-<img id="prototype-image" alt="Archived landing-pad image; the blue outline is the top detector box, and the dotted outline is the annotated pad." hidden>
-<div class="overlay" id="predicted-overlay" hidden><span>TOP PREDICTION</span></div>
-<div class="overlay truth" id="truth-overlay" hidden><span>ANNOTATION</span></div>
-<p id="image-message" role="status">Loading verified camera image…</p>
-</div>
-<div class="frame-footer">
-<button type="button" id="previous-frame">← Previous</button>
-<label for="frame-select" class="sr-only">Select archived frame</label><select id="frame-select" aria-label="Select archived frame"></select>
-<button type="button" id="next-frame">Next →</button>
-</div>
-<div class="legend"><span><i class="prediction"></i>Selected detector box</span><span><i class="truth"></i>Original annotation</span></div>
-</div>
-<div class="decision-card" aria-live="polite">
-<p class="eyebrow">THE CHECK</p>
-<div class="decision" id="decision"><span>—</span></div>
-<p id="decision-explainer">—</p>
-<div class="measurement"><span>Detector's highest confidence</span><strong id="confidence-score">—</strong></div>
-<div class="measurement"><span>Localizes the pad (IoU ≥ 0.50)?</span><strong id="localization-result">—</strong></div>
-<div class="measurement"><span>Overlap with annotation</span><strong id="iou-score">—</strong></div>
-<p class="decision-note">The check reads the score only. The annotation is revealed here for evaluating that check after the decision.</p>
-</div>
-</div>
-<section class="model-comparison" aria-labelledby="compare-title">
+  <div class="demo-layout">
+    <div class="visual-card">
+      <div class="visual-head">
+        <span id="frame-position" aria-live="polite"></span>
+        <span id="sequence-label"></span>
+      </div>
+      <div class="frame-image" id="frame-image" role="group" aria-label="Camera view. Use left or right arrows to browse frames." tabindex="0">
+        <img id="prototype-image" alt="Archived landing-pad image" hidden>
+        <div class="overlay" id="predicted-overlay" aria-hidden="true" hidden></div>
+        <div class="overlay truth" id="truth-overlay" aria-hidden="true" hidden></div>
+        <p id="image-message" role="status">Loading recorded frame…</p>
+      </div>
+      <div class="frame-footer">
+        <button type="button" id="previous-frame" aria-label="Previous frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <label for="frame-select" class="sr-only">Select archived frame</label>
+        <select id="frame-select" aria-label="Select archived frame"></select>
+        <button type="button" id="next-frame" aria-label="Next frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="legend" role="group" aria-label="Show image overlays">
+        <label><input type="checkbox" id="show-prediction" checked>Prediction</label>
+        <label><input type="checkbox" id="show-annotation" checked>Annotation</label>
+      </div>
+      <p class="sr-only" id="frame-label"></p>
+    </div>
+    <div class="camera-settings">
+      <div class="control-bar">
+        <div class="control-group">
+          <label for="model-select">Detector</label>
+          <select id="model-select"><option value="phase23">Phase 23</option><option value="baseline">Baseline</option></select>
+        </div>
+        <div class="control-group">
+          <label for="condition-select">Camera condition</label>
+          <select id="condition-select"><option value="clean" selected>Clean</option><option value="blur">Blur</option><option value="low_light">Low light</option><option value="noise">Noise</option><option value="occlusion">Occlusion</option><option value="mixed">Mixed</option></select>
+        </div>
+        <div class="control-group threshold-field">
+          <label for="cutoff">Confidence cutoff <output id="cutoff-value" for="cutoff">0.50</output></label>
+          <input id="cutoff" type="range" min="0.05" max="0.95" step="0.05" value="0.50" aria-describedby="threshold-note">
+          <p class="threshold-note" id="threshold-note">This control is for exploring saved results, not for choosing or validating a real-world threshold.</p>
+        </div>
+      </div>
+      <div class="decision-card" aria-live="polite">
+        <div class="decision" id="decision"><span>—</span></div>
+        <p id="decision-explainer"></p>
+        <div class="measurement"><span>Top confidence</span><strong id="confidence-score">—</strong></div>
+        <div class="measurement"><span>Correct location (IoU ≥ 0.50)</span><strong id="localization-result">—</strong></div>
+        <div class="measurement"><span>Overlap with annotation</span><strong id="iou-score">—</strong></div>
+      </div>
+      <p class="decision-note">The detector uses the score alone. The annotation lets you check the decision afterward. <a href="/confidence-audit/">How it works</a></p>
+      <div class="lab-actions">
+        <a href="#compare-models">Compare Detectors</a>
+        <button type="button" id="export-results" disabled>Export CSV</button>
+      </div>
+      <div class="case-controls">
+        <button type="button" id="share-case">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5 8-2 2a4.24 4.24 0 1 1-6-6l4-4a4.24 4.24 0 0 1 6 0m0 6a4.24 4.24 0 0 0 6 0l4-4a4.24 4.24 0 0 0-6-6l-2 2"/></svg>
+          Copy view link
+        </button>
+        <button type="button" id="reset-case">Reset view</button>
+      </div>
+      <p id="share-status" role="status"></p>
+      <input type="text" id="case-url" readonly aria-label="Link to this view" hidden>
+    </div>
+  </div>
+<section class="model-comparison" id="compare-models" aria-labelledby="compare-title">
   <h2 id="compare-title">Detector comparison</h2>
   <p>Both models use the same frame, camera condition and cutoff. The blue outline marks each model’s highest-scoring prediction.</p>
   <div class="model-pair">

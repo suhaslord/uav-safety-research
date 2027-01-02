@@ -11,16 +11,19 @@
   <meta property="og:type" content="website"><meta property="og:url" content="https://aegisland-research-cockpit.vercel.app/">
   <title>AegisLand | Landing Camera Reliability Research</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7">
+  <link rel="preload" href="/media/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/tesla-site.css?v=2">
+  <script defer src="/tesla-site.js?v=2"></script>
   <link rel="stylesheet" href="/aegisland.css?v=7">
   <link rel="stylesheet" href="/aegisland-brand.css?v=4">
   <link rel="stylesheet" href="/home-evidence.css?v=2">
   <link rel="stylesheet" href="/aegisland-unified.css?v=2">
   <link rel="stylesheet" href="/home-film-restore.css?v=1">
   <link rel="stylesheet" href="/research-story.css?v=1">
-  <link rel="stylesheet" href="/tesla-home.css?v=1">
+  <link rel="stylesheet" href="/tesla-home.css?v=2">
   <link rel="stylesheet" href="/tesla-editorial.css?v=1">
   <script defer src="/home-evidence.js?v=1"></script>
-  <script defer src="/home-film-restore.js?v=2"></script>
+  <script defer src="/home-film-restore.js?v=3"></script>
 </head>
 <body class="research-workspace home-workspace home-evidence-led" data-presentation="evidence-led">
   <a class="skip-link" href="#main">Skip to the research</a>
@@ -62,11 +65,57 @@
       </div>
     </section>
 
+    <section class="study-gallery" aria-label="Featured research" aria-roledescription="carousel">
+      <div class="study-track" tabindex="0" aria-label="Browse featured studies">
+        <article>
+          <img src="/media/phase18-context.jpg" width="1280" height="855" decoding="async" alt="A NASA ACERO drone silhouetted against the setting sun.">
+          <div>
+            <h2>Camera Reliability</h2>
+            <p>See why the highest score can point to the wrong place.</p>
+            <div class="study-actions"><a href="/confidence-audit/">Read the Audit</a><a href="#camera-preview">Compare Detectors</a></div>
+          </div>
+          <a class="study-credit" href="https://images.nasa.gov/details/ACD24-0180-038">NASA ACERO · Context photo</a>
+        </article>
+        <article>
+          <img src="/media/phase02-context.jpg" loading="lazy" decoding="async" width="1280" height="826" alt="A camera payload under a multirotor during NASA field testing.">
+          <div>
+            <h2>Model VASE</h2>
+            <p>Follow the landing supervisor from its first simulation.</p>
+            <div class="study-actions"><a href="/model-vase/">Explore Model VASE</a><a href="/phases/phase1/">View Phase 1</a></div>
+          </div>
+          <a class="study-credit" href="https://images.nasa.gov/details/ACD24-0180-034">NASA ACERO · Context photo</a>
+        </article>
+        <article>
+          <img src="/media/phase17-context.jpg" loading="lazy" decoding="async" width="1280" height="747" alt="A fixed-wing unmanned aircraft over a field at NASA Ames.">
+          <div>
+            <h2>Motor Faults</h2>
+            <p>How quickly can a detector spot a motor failure in simulation?</p>
+            <div class="study-actions"><a href="/fdi-results/">View Results</a><a href="/ornik-fdi/">Simulator Study</a></div>
+          </div>
+          <a class="study-credit" href="https://images.nasa.gov/details/ACD24-0180-004">NASA ACERO · Context photo</a>
+        </article>
+        <article>
+          <img src="/media/phase20-context.jpg" loading="lazy" decoding="async" width="1280" height="854" alt="A NASA ACERO team reviewing field data on a monitor.">
+          <div>
+            <h2>Research Archive</h2>
+            <p>All 29 phase records, including the failed tests.</p>
+            <div class="study-actions"><a href="/phases/">Browse Phases</a><a href="/reproduce/">Reproduce Results</a></div>
+          </div>
+          <a class="study-credit" href="https://images.nasa.gov/details/ACD24-0180-029">NASA ACERO · Context photo</a>
+        </article>
+      </div>
+      <div class="study-switch" hidden>
+        <button type="button" aria-label="Previous study" data-step="-1"></button>
+        <button type="button" aria-label="Next study" data-step="1"></button>
+      </div>
+    </section>
+
+
     <section class="story-question-section" id="question" aria-labelledby="question-title">
       <figure class="question-media"><img src="/media/acero-uav-landing.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="NASA ACERO multirotor above a landing pad; research context, not AegisLand experiment data."><figcaption>NASA ACERO photograph; research context, not AegisLand experiment data. <a href="https://images.nasa.gov/details/ACD24-0180-037">Source ↗</a></figcaption></figure>
       <div class="wrap story-question-grid">
         <div><h2 id="question-title">Can a drone recognize when its landing-pad detection is wrong?</h2><p class="story-soft">A detector can find the pad and still rank a wrong location first.</p></div>
-        <div class="story-hypothesis"><p class="story-label">THE HYPOTHESIS</p><p>A confidence-based check can reduce accepted wrong landing-pad locations on new camera data without rejecting nearly every detection.</p><small>Still a hypothesis. The independent camera test has not happened.</small></div>
+        <div class="story-hypothesis"><p class="story-label">The hypothesis</p><p>A confidence-based check can reduce accepted wrong landing-pad locations on new camera data without rejecting nearly every detection.</p><small>Still a hypothesis. The independent camera test has not happened.</small></div>
       </div>
     </section>
 

@@ -78,7 +78,7 @@
   function decorateLogo() {
     const words = document.querySelectorAll(".top .word");
     words.forEach(word => {
-      if (word.querySelector(".aegis-mini-mark")) return;
+      if (word.hasAttribute("data-wordmark") || word.querySelector(".aegis-mini-mark")) return;
       word.innerHTML = '<span class="aegis-mini-mark" aria-hidden="true"><i></i><b></b></span><span>AEGISLAND</span>';
     });
     if (document.getElementById("aegisArchiveLogoStyle")) return;

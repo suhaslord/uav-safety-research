@@ -105,8 +105,7 @@
     selected.hidden=true;truth.hidden=true;image.hidden=true;
     lookup['image-message'].hidden=false;
     lookup['image-message'].textContent='Loading recorded frame…';
-    image.alt='Saved '+record.condition.replace('_',' ')+' KIOS frame '+record.frame+
-      ', top-ranked detector box and original landing-pad annotation';
+    image.alt='Saved '+record.condition.replace('_',' ')+' KIOS landing-pad frame '+record.frame;
     image.onload=()=>{
       if(request!==imageRequest)return;
       root.style.aspectRatio=image.naturalWidth+'/'+image.naturalHeight;
@@ -173,6 +172,87 @@
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),10000);
   }
+  const view = document.getElementById('frame-image');
+  const prediction = document.getElementById('show-prediction');
+  const annotation = document.getElementById('show-annotation');
+  const shareStatus = document.getElementById('share-status');
+  const shareUrl = document.getElementById('case-url');
+  const allowedCutoffs = Array.from({length: 19}, (_, index) => (index + 1) / 20);
+
+  function restoreView(params) {
+    const model = params.get('model');
+    const condition = params.get('condition');
+    const cutoff = Number(params.get('cutoff'));
+    frame = data.frames.includes(params.get('frame')) ? params.get('frame') : data.frames[0];
+    lookup['model-select'].value = MODELS.includes(model) ? model : 'phase23';
+    lookup['condition-select'].value = CONDITIONS.includes(condition) ? condition : 'clean';
+    lookup.cutoff.value = allowedCutoffs.includes(cutoff) ? String(cutoff) : '0.50';
+    prediction.checked = params.get('prediction') !== 'off';
+    annotation.checked = params.get('annotation') !== 'off';
+    syncLayers();
+    render();
+  }
+
+  function clearShare() {
+    shareStatus.textContent = '';
+    shareUrl.hidden = true;
+  }
+
+  function syncLayers() {
+    view.classList.toggle('hide-prediction', !prediction.checked);
+    view.classList.toggle('hide-annotation', !annotation.checked);
+    clearShare();
+  }
+
+  function viewLink() {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('frame', frame);
+    url.searchParams.set('condition', lookup['condition-select'].value);
+    url.searchParams.set('model', lookup['model-select'].value);
+    url.searchParams.set('cutoff', Number(lookup.cutoff.value).toFixed(2));
+    if (!prediction.checked) url.searchParams.set('prediction', 'off');
+    if (!annotation.checked) url.searchParams.set('annotation', 'off');
+    return url.href;
+  }
+
+  async function copyView() {
+    const link = viewLink();
+    try {
+      await navigator.clipboard.writeText(link);
+      if (link === viewLink()) shareStatus.textContent = 'Link copied.';
+    } catch {
+      if (link !== viewLink()) return;
+      shareUrl.value = link;
+      shareUrl.hidden = false;
+      shareUrl.select();
+      shareStatus.textContent = 'Copy the selected link to share this view.';
+    }
+  }
+
+  function bindViewer() {
+    prediction.addEventListener('change', syncLayers);
+    annotation.addEventListener('change', syncLayers);
+    document.getElementById('share-case').addEventListener('click', copyView);
+    document.getElementById('reset-case').addEventListener('click', () => restoreView(new URLSearchParams()));
+    view.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      step(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    let start;
+    view.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    view.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) step(-Math.sign(dx));
+      start = null;
+    }, { passive: true });
+    view.addEventListener('touchcancel', () => { start = null; });
+  }
+
   function render(refreshImage=true) {
     if (!data)return;
     const model=lookup['model-select'].value, condition=lookup['condition-select'].value;
@@ -186,7 +266,9 @@
     chip.className=accepted?'accepted':'abstained';
     chip.textContent=accepted?'ACCEPT':'ABSTAIN';
     lookup.decision.append(chip);
-    lookup['decision-explainer'].textContent=accepted
+    lookup['decision-explainer'].textContent=!record.top_box
+      ? 'The detector found no landing pad in this frame.'
+      : accepted
       ? 'The saved top detection passes this illustrative confidence cutoff.'
       : 'The detector score is below the cutoff, so the prediction is withheld.';
     lookup['confidence-score'].textContent=record.top_box?record.score.toFixed(4):'0.0000 · no detection';
@@ -204,6 +286,9 @@
     lookup['wrong-rate'].textContent=result.error===null
       ? 'None accepted · rate undefined' : percent(result.error)+' of accepted';
     lookup['baseline-errors'].textContent=result.alwaysWrong+' / '+result.total;
+    document.getElementById('frame-position').textContent =
+      'Frame ' + (data.frames.indexOf(frame) + 1) + ' of ' + data.frames.length;
+    clearShare();
     if(refreshImage)drawImage(record);
     compareModels(condition,cutoff,refreshImage);
   }
@@ -215,7 +300,7 @@
   const url=new URL('prototype-cases.json?v=1',document.currentScript?.src||location.href);
   fetch(url).then(r=>{if(!r.ok)throw Error('missing');return r.json();})
     .then(payload=>{
-      data=validate(payload);frame=data.frames[0];
+      data=validate(payload);
       lookup['frame-select'].replaceChildren();
       data.frames.forEach(id=>{
         const option=document.createElement('option');
@@ -232,7 +317,8 @@
       lookup['previous-frame'].addEventListener('click',()=>step(-1));
       lookup['next-frame'].addEventListener('click',()=>step(1));
       lookup['prototype-status'].hidden=true;app.hidden=false;
-      render();
+      bindViewer();
+      restoreView(new URLSearchParams(location.search));
       const download=document.getElementById('export-results');
       download.addEventListener('click',exportResults);
       download.disabled=false;

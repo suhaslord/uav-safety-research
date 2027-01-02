@@ -161,8 +161,52 @@
     if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 2) show(current - Math.sign(dx));
     start = null;
   });
-  const updateHeader = () => document.body.classList.toggle('past-hero', scrollY > 32);
-  window.addEventListener('scroll', updateHeader, {passive:true});
-  updateHeader();
+  hero.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  controls.hidden = false;
+})();
+
+// Use native horizontal scrolling so touch, trackpad and keyboard keep working.
+(() => {
+  const track = document.querySelector('.study-track');
+  const controls = document.querySelector('.study-switch');
+  if (!track || !controls) return;
+  const slides = [...track.querySelectorAll('article')];
+  let active = 0;
+  const dots = slides.map((article, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', article.querySelector('h2').textContent);
+    dot.setAttribute('aria-pressed', String(index === active));
+    controls.lastElementChild.before(dot);
+    return dot;
+  });
+  function scrollToSlide(index) {
+    const article = slides[(index + slides.length) % slides.length];
+    const left = article.offsetLeft - (track.clientWidth - article.offsetWidth) / 2;
+    track.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) scrollToSlide(button.dataset.step ? active + Number(button.dataset.step) : dots.indexOf(button));
+  });
+  track.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      scrollToSlide(active + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  function syncSelection() {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    const distance = el => Math.abs(el.offsetLeft + el.offsetWidth / 2 - center);
+    const nearest = slides.reduce((a, b) => distance(a) < distance(b) ? a : b);
+    active = slides.indexOf(nearest);
+    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === active)));
+  }
+  track.addEventListener('scroll', syncSelection, {passive: true});
+  window.addEventListener('resize', syncSelection, {passive: true});
   controls.hidden = false;
 })();

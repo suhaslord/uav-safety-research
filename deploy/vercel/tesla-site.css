@@ -1,3 +1,287 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("./media/dm-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+html body:has(#site-bar) {
+  --site-type: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--site-type) !important;
+}
+html body:has(#site-bar) main :is(h1,h2,h3,h4,h5,p,li,summary,a,button,label,select,input,textarea,table,dt,dd),
+html body:has(#site-bar) :is(footer,.phase-jumpbar,.phase-explorer,.mobile-menu-sheet,.archive-menu-sheet) {
+  font-family: var(--site-type) !important;
+}
+html body #site-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  position: fixed !important;
+  inset: 0 0 auto !important;
+  box-sizing: border-box;
+  height: 56px !important;
+  padding: 0 clamp(24px,3.3vw,64px) !important;
+  gap: 8px !important;
+  background: #fff !important;
+  border: 0 !important;
+  backdrop-filter: none !important;
+  color: #171a20 !important;
+  font-family: var(--site-type) !important;
+}
+html body #site-bar :is(.report-header,.top-inner) { display: contents !important; }
+html body #site-bar [data-wordmark] {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #171a20 !important;
+  min-height: 44px;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 auto 0 0 !important;
+  width: 142px !important;
+  background: transparent !important;
+  transform: none !important;
+  border: none !important;
+}
+html body #site-bar [data-wordmark] svg { display: block; width: 100% !important; height: auto !important; }
+html body #site-bar [data-wordmark]::before,
+html body #site-bar [data-wordmark]::after,
+html body #site-bar :is(.top-end,.header-actions:not(.site-tools)) { display: none !important; }
+html body #site-bar [data-bar-nav] {
+  position: absolute !important;
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: auto !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html body #site-bar [data-bar-nav] a {
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 44px !important;
+  padding: 0 clamp(9px,1.08vw,18px) !important;
+  border: 0 !important;
+  color: #171a20 !important;
+  background: transparent !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font: 560 14px/1.2 var(--site-type) !important;
+  white-space: nowrap;
+}
+html body #site-bar [data-bar-nav] a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px 1px;
+  border-radius: 4px;
+  transition: background-color .18s;
+}
+html body #site-bar [data-bar-nav] a:hover::before,
+html body #site-bar [data-bar-nav] a[aria-current=page]::before { background: #f2f2f2; }
+html body #site-bar .site-tools {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  gap: 0 !important;
+  order: 0;
+  margin: 0 !important;
+  transform: none !important;
+}
+html body #site-bar .site-tools :is(a,button), html body #site-search button {
+  display: grid !important;
+  place-items: center;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  width: 40px !important;
+  height: 44px !important;
+  background: transparent !important;
+  color: #171a20 !important;
+  cursor: pointer;
+}
+html body :is(#site-bar .site-tools,#site-search) svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html body #site-bar .site-tools :is(a,button):hover, html body #site-search button:hover { background: #f4f4f4 !important; }
+html body #site-bar .phase-explorer-trigger {
+  margin: 0 !important;
+  color: #171a20 !important;
+  border: 0 !important;
+  background: #f4f4f4 !important;
+  min-height: 40px !important;
+  font: 560 13px var(--site-type) !important;
+}
+html body #site-bar .phase-explorer-trigger:hover { background: #e8e8e8 !important; }
+html body :is(#archiveMobileMenu,#mobileMenuSheet) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 24px max(24px,env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box;
+}
+html body :is(#archiveMobileMenu,#mobileMenuSheet) :is(.mobile-menu-head,.archive-menu-sheet-head) {
+  min-height: 44px;
+  margin-bottom: 20px;
+}
+html body :is(#archiveMobileMenu,#mobileMenuSheet) strong svg {
+  display: block;
+  width: 126px;
+  color: #171a20;
+}
+html body :is(#archiveMobileMenu,#mobileMenuSheet) button,
+html body #site-bar details summary {
+  min-height: 44px;
+  min-width: 64px;
+  box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #f4f4f4 !important;
+  color: #171a20 !important;
+  text-align: center;
+  font: 550 14px/1.25 var(--site-type) !important;
+}
+html body #site-bar details[open] nav {
+  position: fixed !important;
+  inset: 56px 0 auto !important;
+  width: auto !important;
+  max-height: calc(100dvh - 56px);
+  box-sizing: border-box;
+  padding: 8px 24px 24px !important;
+  display: grid !important;
+  gap: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: white !important;
+  box-shadow: 0 12px 28px rgb(23 26 32 / 12%);
+}
+html body :is(#archiveMobileMenu .archive-menu-links, #mobileMenuSheet .mobile-menu-links, #site-bar details nav) a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  min-height: 52px !important;
+  height: auto !important;
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 12px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #eee !important;
+  border-radius: 0 !important;
+  color: #171a20 !important;
+  font: 530 19px/1.35 var(--site-type) !important;
+  letter-spacing: -.025em !important;
+  text-decoration: none;
+}
+html body :is(#archiveMobileMenu .archive-menu-links, #mobileMenuSheet .mobile-menu-links, #site-bar details nav) a:is(:hover,:focus-visible) {
+  color: #3457b8 !important;
+}
+html:has(#site-search[open]) { overflow: hidden; }
+html body #site-search {
+  box-sizing: border-box;
+  width: min(600px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: min(14svh,120px) auto auto;
+  position: fixed;
+  inset: 0;
+  padding: 24px 32px 28px;
+  border: 0;
+  border-radius: 8px;
+  color: #171a20;
+  background: white;
+  font-family: var(--site-type);
+}
+html body #site-search::backdrop { background: rgb(0 0 0 / 43%); }
+html body #site-search .search-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+html body #site-search h2 { font: 580 26px/1.25 var(--site-type) !important; margin: 0 !important; }
+html body #site-search label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  color: #5c5e62;
+  background: #f4f4f4;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+html body #site-search label:focus-within { border-color: #393c41; }
+html body #site-search input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 12px 0 !important;
+  border: none !important;
+  outline: none !important;
+  font: 450 16px/1.4 var(--site-type);
+  color: #171a20 !important;
+  background: transparent !important;
+}
+html body #site-search input::placeholder { color: #5c5e62; }
+html body #site-search .search-results { overflow-y: auto; max-height: min(51dvh,440px); padding: 8px 4px; margin: 8px -4px 0; }
+html body #site-search a {
+  display: flex;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  font: 500 15px/1.45 var(--site-type);
+  color: #171a20;
+  text-decoration: none;
+}
+html body #site-search a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  transform: rotate(-45deg);
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+}
+html body #site-search a:is(:hover,:focus-visible) { background: #f4f4f4; outline-offset: -2px !important; }
+html body #site-search p { margin: 0; font: 450 15px/1.5 var(--site-type); color: #5c5e62; }
+@media (max-width: 1179px) {
+  html body #site-bar [data-bar-nav] a { font-size: 13px !important; padding-inline: 8px !important; }
+  html body #site-bar:has(.phase-explorer-trigger) .site-tools a { display: none !important; }
+}
+@media (max-width: 980px) {
+  html body #site-bar { padding-inline: 20px !important; }
+  html body #site-bar .site-tools a { display: none !important; }
+  html body #site-bar [data-wordmark] { width: 126px !important; }
+  html body #site-bar :is(.mobile-menu-toggle,.archive-menu-toggle,details) { order: 2; margin: 0 !important; }
+  html body #site-bar .phase-explorer-trigger { order: 1; }
+}
+@media (max-width: 768px) {
+  html body.home-evidence-led #site-bar { padding-right: 100px !important; }
+  html body #site-bar:has(.phase-explorer-trigger) [data-wordmark] { width: 108px !important; }
+  html body #site-bar:has(.phase-explorer-trigger) .phase-explorer-trigger { padding: 0 9px !important; font-size: 12px !important; }
+  html body #site-search { padding: 16px 18px; margin: 24px auto auto; }
+}
+@media (max-width: 420px) {
+  html body #site-bar:has(.phase-explorer-trigger) { gap: 4px !important; padding-inline: 12px !important; }
+  html body #site-bar:has(.phase-explorer-trigger) [data-wordmark] { width: 94px !important; }
+  html body #site-bar:has(.phase-explorer-trigger) .site-tools button { width: 36px !important; }
+  html body #site-bar:has(.phase-explorer-trigger) .phase-explorer-trigger { padding: 0 7px !important; font-size: 11px !important; }
+}
+
 /* Extend the approved homepage language across reports, tools and the archive.
    The scope outranks legacy presentation layers without changing research plots. */
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] {
@@ -14,7 +298,7 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode] {
   --rw-accent-hover: #3457b8;
   --editorial-blue: #3e6ae1;
   --phase-accent: #3e6ae1 !important;
-  font-family: "SF Pro Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+  font-family: var(--site-type, "Helvetica Neue"), Arial, sans-serif !important;
   background: #fff !important;
   color: #171a20 !important;
   line-height: 1.6;
@@ -106,21 +390,6 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode] .tesla-page
   font-weight: 600;
 }
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] .tesla-page-menu summary::-webkit-details-marker { display: none; }
-html body.tesla-site[data-site-presentation="tesla"][data-site-mode] .tesla-page-menu nav {
-  position: fixed;
-  top: 56px;
-  left: 0;
-  right: 0;
-  display: grid !important;
-  max-height: calc(100dvh - 56px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 20px !important;
-  background: #fff;
-  border-bottom: 1px solid #dedfe2;
-  box-shadow: 0 12px 28px rgb(23 26 32 / 12%);
-}
-
 /* Full-bleed context photography; original findings and claims remain foreground. */
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] [data-tesla-hero="photo"] {
   position: relative !important;
@@ -436,8 +705,7 @@ html body.tesla-site[data-site-presentation="tesla"][data-site-mode].prototype-p
 }
 @media (min-width: 921px) {
   html body.tesla-site[data-site-presentation="tesla"][data-site-mode].prototype-page .decision-card {
-    position: sticky;
-    top: 76px;
+    position: static;
   }
 }
 html body.tesla-site[data-site-presentation="tesla"][data-site-mode] .atlas-status { max-width: 820px; margin-top: auto !important; padding: 18px 24px !important; border-radius: 8px !important; background: rgb(255 255 255 / 92%) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; box-shadow: 0 2px 16px rgb(15 23 42 / 10%) !important; }
@@ -576,15 +844,17 @@ html body.tesla-site[data-site-mode] [data-tesla-header] :is(.vase-brand,.brand)
   }
 }
 
-/* Report covers keep the original research and navigation directly below the photograph. */
+/* The research notes sit below the photo, never over the subject. */
 html body.tesla-site [data-tesla-hero]:has(#chapter-cover) {
-  padding: 0 5% 56px !important;
-  background: #171a20 !important;
-  gap: 16px !important;
+  padding: 0 !important;
+  background: white !important;
+  gap: 0 !important;
+  min-height: 0 !important;
 }
 html body.tesla-site [data-tesla-hero]:has(#chapter-cover)::before { display:none !important; }
 html body.tesla-site #chapter-cover {
   flex: none;
+  position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex !important;
@@ -593,61 +863,506 @@ html body.tesla-site #chapter-cover {
   box-sizing: border-box;
   width: var(--site-viewport-width) !important;
   max-width: none !important;
-  min-height: max(580px, calc(100svh - 112px));
-  padding: clamp(48px, 9svh, 110px) 24px 102px !important;
-  background: linear-gradient(#090e19a8, #090e1914 62%, #090e19a3), var(--site-hero-image, none) center / cover;
+  min-height: clamp(540px, 48vw, 78svh);
+  padding: clamp(48px, 6svh, 84px) 24px 90px !important;
+  background: linear-gradient(#090e19a6, #090e1908 62%, #090e19a3), var(--site-hero-image, none) center / cover;
 }
-html body.tesla-site #chapter-cover > :is(span, h1, .chapter-actions) {
+html body.tesla-site #chapter-cover > :is(h1, .chapter-actions, .chapter-subline) {
   position: relative;
   z-index: 2;
 }
-html body.tesla-site #chapter-cover > span { font-size: 17px; font-weight: 500; margin-bottom: 10px; }
+html body.tesla-site #chapter-cover :is(.tesla-hero-media,.vase-hero__media)::after {
+  background: linear-gradient(#050b16ad, #050b164d 37%, #050b160a 54%, #050b16b8) !important;
+}
+html body.tesla-site #chapter-cover img { filter: none; }
 html body.tesla-site #chapter-cover h1 {
   text-align: center !important;
   text-wrap: balance;
-  margin: 0 auto 44px !important;
-  max-width: 1000px !important;
-  font-size: clamp(34px, 4.5vw, 66px) !important;
-  line-height: 1.08 !important;
-  letter-spacing: -.04em !important;
+  margin: 0 auto 6px !important;
+  max-width: 990px !important;
+  font: 560 clamp(36px,4vw,62px)/1.08 var(--site-type) !important;
+  letter-spacing: -.033em !important;
+  text-shadow: none !important;
+}
+html body.tesla-site #chapter-cover .chapter-subline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  justify-content: center;
+  align-items: center;
+}
+html body.tesla-site #chapter-cover .phase-identity-chip {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 6px 12px;
+  color: white !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html body.tesla-site #chapter-cover .phase-identity-chip::before,
+html body.tesla-site #chapter-cover .phase-identity-chip strong { display: none !important; }
+html body.tesla-site #chapter-cover .chapter-subline > span, html body.tesla-site #chapter-cover .phase-identity-chip span {
+  font: 500 18px/1.45 var(--site-type) !important;
+  color: white !important;
+  text-transform: none !important;
+  letter-spacing: -.015em !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
 }
 html body.tesla-site #chapter-cover .chapter-actions {
   display: flex;
-  gap: 16px;
-  width: min(536px,100%);
+  gap: 12px;
+  width: min(458px,100%);
   margin-top: auto;
+  padding-top: 80px;
 }
 html body.tesla-site #chapter-cover .chapter-actions a {
   display: grid;
   place-items: center;
   flex: 1;
   min-height: 44px;
+  margin: 0;
   background: white !important;
   color: #171a20 !important;
   border: none !important;
   border-radius: 4px;
   text-decoration: none !important;
-  line-height: 1.3;
-  font-size: 14px !important;
-  font-weight: 500;
+  font: 570 14px/1.3 var(--site-type) !important;
+  transition: filter .18s;
 }
 html body.tesla-site #chapter-cover .chapter-actions a:first-child { background: #3e6ae1 !important; color: white !important; }
 html body.tesla-site #chapter-cover .chapter-actions a:hover { filter: brightness(.92); }
-#chapter-brief { scroll-margin-top: 128px; height: 12px; }
-@media(max-width:600px) {
-  html body.tesla-site #chapter-cover { padding: 52px 20px 142px !important; }
-  html body.tesla-site #chapter-cover .chapter-actions { flex-direction: column; gap: 10px; }
+html body.tesla-site #chapter-cover :is(figcaption, .tesla-hero-credit) {
+  bottom: 10px !important;
+  top: auto !important;
+  width: auto !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+  justify-content: center !important;
+  max-width: none !important;
+  align-items: center !important;
+  text-align: center;
+  font: 450 11px/1.4 var(--site-type) !important;
+  background: transparent !important;
 }
-@media(min-width:901px) {
+html body.tesla-site #chapter-cover .phase-editorial-photo__why { width: auto; }
+html body.tesla-site #chapter-cover figcaption a { display: inline-flex; align-items: center; min-height: 40px; }
+html body.tesla-site #chapter-brief {
+  scroll-margin-top: 112px;
+  display: grid !important;
+  width: min(1200px, calc(100% - 96px)) !important;
+  max-width: none !important;
+  padding: clamp(52px,5vw,84px) 0 !important;
+  margin: 0 auto;
+  gap: 28px clamp(40px,5vw,92px);
+  align-items: start;
+  text-align: left;
+  color: #171a20 !important;
+}
+html body.tesla-site #chapter-brief:has(.chapter-facts:not(:empty)) { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); }
+html body.tesla-site #chapter-brief .chapter-facts:empty { display: none; }
+html body.tesla-site #chapter-brief :is(.chapter-facts,.chapter-summary) { min-width: 0; width: 100%; }
+html body.tesla-site #chapter-brief :is(.hero-grid,.hero-copy,.vase-hero__copy,.report-wrap,.container.hero-content,.fdi-hero__copy) {
+  display: block !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  background: transparent !important;
+}
+html body.tesla-site #chapter-brief :is(p,span,strong,small,b,div) {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+html body.tesla-site #chapter-brief .chapter-summary :is(p,.phase-detail__summary,.dek,.deck,.report-lead,.fdi-dek,.hero-deck,.lead,.copy,.lede) {
+  max-width: 64ch !important;
+  margin: 0 0 20px !important;
+  font: 440 17px/1.55 var(--site-type) !important;
+  color: #393c41 !important;
+  letter-spacing: -.01em !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+html body.tesla-site #chapter-brief .chapter-summary :is(.phase-detail__summary,.dek,.deck,.report-lead,.fdi-dek,.hero-deck,.lead) {
+  font: 540 clamp(24px,2.1vw,34px)/1.28 var(--site-type) !important;
+  letter-spacing: -.025em !important;
+  color: #171a20 !important;
+  text-wrap: pretty;
+}
+html body.tesla-site #chapter-brief .chapter-summary :is(.eyebrow,.signature-kicker,.kicker,.workspace-context,.report-kicker,.fdi-eyebrow,.hero-meta,.provenance) {
+  margin: 0 0 16px !important;
+  color: #5c5e62 !important;
+  text-align: left !important;
+  background: none !important;
+  padding: 0 !important;
+  border: none !important;
+  font: 480 14px/1.5 var(--site-type) !important;
+  letter-spacing: normal !important;
+}
+html body.tesla-site #chapter-brief .chapter-summary .workspace-context { display: flex; flex-wrap: wrap; justify-content: flex-start !important; }
+html body.tesla-site #chapter-brief .chapter-summary :is(.actions,.hero-links,.hero-buttons,.report-actions,.fdi-hero__links) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  justify-content: flex-start !important;
+  margin: 24px 0 !important;
+  width: 100% !important;
+}
+html body.tesla-site #chapter-brief .chapter-summary :is(.button,.btn,.report-btn,.hero-links a,.fdi-hero__links a,.hero-buttons a,.lab-entry,.atlas-cta,.primary-link) {
+  font: 560 14px/1.35 var(--site-type) !important;
+  min-width: min(184px,100%) !important;
+  max-width: 100% !important;
+  border: 0 !important;
+  background: #f4f4f4 !important;
+  color: #171a20 !important;
+  border-radius: 4px !important;
+  padding: 12px 20px !important;
+  min-height: 44px !important;
+  text-align: center;
+  text-decoration: none !important;
+}
+html body.tesla-site #chapter-brief .chapter-summary :is(.button:first-child,.btn:first-child,.report-btn:first-child,.hero-links a:first-child,.fdi-hero__links a:first-child,.hero-buttons a:first-child,.primary-link,.atlas-cta) {
+  background: #3e6ae1 !important;
+  color: white !important;
+}
+html body.tesla-site #chapter-brief .chapter-summary :is(.phase-detail__back,.lab-intro-link) {
+  font: 500 14px/1.4 var(--site-type) !important;
+  color: #393c41 !important;
+  letter-spacing: 0;
+  margin: 0 18px 0 0 !important;
+  text-underline-offset: 4px;
+}
+html body.tesla-site #chapter-brief .chapter-summary .lab-entry { margin: 0 16px 0 0 !important; }
+html body.tesla-site #chapter-brief .chapter-summary a:hover { filter: brightness(.92); }
+html body.tesla-site #chapter-brief .chapter-facts {
+  background: #f4f4f4;
+  padding: clamp(24px,2.4vw,36px);
+  border-radius: 8px;
+  color: #171a20;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+html body.tesla-site #chapter-brief .chapter-facts > :is(.phase-role-card,.result-card,.hero-scene,.phase-verdict-panel,.fdi-hero__verdict) {
+  display: block !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #171a20 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+}
+html body.tesla-site #chapter-brief .chapter-facts > * + :is(.phase-role-card, .result-card, .phase-verdict-panel) { margin-top: 22px !important; }
+html body.tesla-site #chapter-brief .chapter-facts > .phase-role-card { display: grid !important; grid-template-columns: 1fr !important; gap: 16px !important; }
+html body.tesla-site #chapter-brief .phase-role-card :is(p,div) {
+  display: flex !important;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  text-align: left !important;
+}
+html body.tesla-site #chapter-brief .chapter-facts :is(span,.eyebrow) {
+  font: 500 13px/1.45 var(--site-type) !important;
+  color: #5c5e62 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html body.tesla-site #chapter-brief .chapter-facts :is(strong, .phase-role-card__question-text) {
+  font: 540 17px/1.4 var(--site-type) !important;
+  color: #171a20 !important;
+  letter-spacing: -.012em !important;
+}
+html body.tesla-site #chapter-brief .chapter-facts :is(.phase-verdict-panel,.fdi-hero__verdict,.result-card) > strong {
+  font: 560 clamp(24px,2.2vw,34px)/1.15 var(--site-type) !important;
+  display: block;
+  margin-block: 6px;
+}
+html body.tesla-site #chapter-brief .chapter-facts .hero-scene { margin-top: 24px !important; min-height: 0 !important; }
+html body.tesla-site #chapter-brief .chapter-facts .scene-canvas { width: 100%; min-height: 0 !important; }
+html body.tesla-site #chapter-brief .chapter-summary .atlas-status { background: #f4f4f4 !important; margin-inline: 0 !important; }
+html body.tesla-site #chapter-brief .chapter-summary .atlas-status strong { color: #171a20 !important; }
+html body.tesla-site #chapter-brief .proof-grid { width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+html body.tesla-site #chapter-brief .proof-grid article { background: #f4f4f4 !important; color: #171a20 !important; }
+html body.tesla-site #chapter-brief :is(.proof-grid,.atlas-status) p { color: #393c41 !important; }
+@media(max-width: 900px) {
+  html body.tesla-site #chapter-brief:has(.chapter-facts:not(:empty)) { grid-template-columns: minmax(0,1fr); }
+  html body.tesla-site #chapter-brief { width: calc(100% - 48px) !important; padding-block: 42px !important; }
+  html body.tesla-site #chapter-cover { padding-bottom: 135px !important; }
+  html body.tesla-site #chapter-cover figcaption { flex-direction: column; align-items: center; gap: 2px !important; }
+  html body.tesla-site #chapter-cover figcaption span { width: auto !important; max-width: 100% !important; text-align: center; }
+}
+@media(max-width: 600px) {
+  html body.tesla-site #chapter-cover { padding: 40px 20px 152px !important; min-height: clamp(540px,75svh,700px); }
+  html body.tesla-site #chapter-cover h1 { font-size: clamp(30px,8.4vw,40px) !important; }
+  html body.tesla-site #chapter-cover .chapter-actions { gap: 10px; }
+  html body.tesla-site #chapter-cover .chapter-actions a { font-size: 13px !important; }
+  html body.tesla-site #chapter-cover .chapter-subline > span, html body.tesla-site #chapter-cover .phase-identity-chip span { font-size: 16px !important; }
+  html body.tesla-site #chapter-brief .chapter-summary :is(.actions,.hero-links,.hero-buttons,.report-actions,.fdi-hero__links) a { width: 100% !important; }
+  html body.tesla-site #chapter-brief .chapter-summary .lab-entry { margin: 10px 0 0 !important; width: 100%; }
+}
+
+/* Archive directory */
+html body.tesla-site[data-site-mode].archive-workspace {
+  background: white !important;
+}
+html body.tesla-site #main.archive-main {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 24px !important;
+  width: min(1250px,calc(100% - 96px)) !important;
+  padding-inline: 0 !important;
+}
+html body.tesla-site #main.archive-main > :not(.archive-current) { grid-column: 1/-1; min-width: 0; }
+html body.tesla-site #main.archive-main .archive-current {
+  margin: 0 !important;
+  padding: clamp(24px,3vw,40px) !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: #f4f4f4 !important;
+}
+html body.tesla-site #main.archive-main .archive-current > strong { font: 550 clamp(24px,2vw,32px)/1.22 var(--site-type) !important; letter-spacing: -.025em; }
+html body.tesla-site #main.archive-main .archive-current p { font-size: 15px !important; color: #393c41 !important; margin: 0; }
+html body.tesla-site #main.archive-main .archive-current__actions { margin: auto 0 0; flex-wrap: wrap !important; }
+html body.tesla-site #main.archive-main .archive-current__actions a { min-height: 44px !important; padding: 12px 16px; border: 0 !important; font-size: 13px !important; }
+html body.tesla-site #main.archive-main .archive-current__actions a:not(:first-child) { color: #171a20 !important; background: white !important; }
+html body.tesla-site .archive-hero #chapter-brief {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  padding-bottom: 12px !important;
+}
+html body.tesla-site #chapter-brief .archive-meta-line {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 24px;
+  order: -1;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  border: none !important;
+  font-size: 14px;
+  text-align: center;
+}
+html body.tesla-site #chapter-brief .archive-meta-line span { display: block; padding: 0; margin: 0; color: #5c5e62 !important; }
+html body.tesla-site #chapter-brief .archive-meta-line strong {
+  display: block;
+  color: #171a20 !important;
+  font: 560 clamp(24px,2.5vw,40px)/1.2 var(--site-type) !important;
+  letter-spacing: -.03em;
+  margin: 0 0 6px;
+}
+html body.tesla-site .archive-hero #chapter-brief .chapter-summary { text-align: center; }
+html body.tesla-site .archive-hero #chapter-brief .chapter-summary > p { margin: 0 auto 20px !important; text-align: center !important; }
+html body.tesla-site .archive-hero #chapter-brief .workspace-context { justify-content: center !important; }
+html body.tesla-site .archive-hero #chapter-brief .signature-kicker { display: none !important; }
+html body.tesla-site #chapter-brief #categoryNav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px;
+  width: 100%;
+  padding: 0 !important;
+  justify-content: center;
+  margin: 0 !important;
+}
+html body.tesla-site #chapter-brief #categoryNav a {
+  padding: 10px 16px !important;
+  border: none !important;
+  min-height: 44px;
+  font: 520 14px/1.4 var(--site-type) !important;
+  background: #f4f4f4 !important;
+  color: #171a20 !important;
+  border-radius: 4px !important;
+}
+html body.tesla-site #chapter-brief #categoryNav a:hover { background: #e4e4e4 !important; }
+html body.tesla-site #main .archive-toolbar {
+  margin-top: 36px !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: white !important;
+}
+html body.tesla-site #archiveSearch { scroll-margin-top: 164px; background: #f4f4f4 !important; border-radius: 4px !important; font-size: 16px !important; }
+html body.tesla-site #archiveCategories .archive-category:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) !important;
+  gap: clamp(40px,5vw,80px) !important;
+  align-items: start;
+  background: white !important;
+  padding: 48px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #dedfe2 !important;
+  border-radius: 0 !important;
+  scroll-margin-top: 56px;
+  box-shadow: none !important;
+}
+html body.tesla-site #archiveCategories .archive-category__head {
+  display: block !important;
+  position: sticky;
+  top: 84px;
+  padding: 0 !important;
+  border: 0 !important;
+}
+html body.tesla-site #archiveCategories .archive-category__head figure { position: relative; margin: 0 0 22px; }
+html body.tesla-site #archiveCategories figure img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
+html body.tesla-site #archiveCategories figure a {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  padding: 14px 18px;
+  width: 100%;
+  color: #fff !important;
+  font-size: 12px;
+  text-underline-offset: 3px;
+  background: linear-gradient(transparent,#000a);
+  border-radius: 0 0 8px 8px;
+}
+html body.tesla-site #archiveCategories .archive-category__index { display: none !important; }
+html body.tesla-site #archiveCategories .archive-category__copy h2 { margin: 0; font: 550 clamp(28px,2.4vw,38px)/1.12 var(--site-type) !important; }
+html body.tesla-site #archiveCategories .archive-category__copy p { font-size: 15px !important; line-height: 1.55; }
+html body.tesla-site #archiveCategories .archive-category__cards { display: block !important; }
+html body.tesla-site #archiveCategories .archive-card:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  align-content: center;
+  min-height: 0 !important;
+  width: 100%;
+  gap: 6px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e2e2e2 !important;
+  border-radius: 0 !important;
+  padding: 22px 8px !important;
+  margin: 0 !important;
+  background: white !important;
+  box-shadow: none !important;
+}
+html body.tesla-site #archiveCategories .archive-card:not([hidden]):hover { background: #f8f8f8 !important; }
+html body.tesla-site #archiveCategories .archive-card__top { display: flex; align-items: center; justify-content: space-between; margin: 0 !important; }
+html body.tesla-site #archiveCategories .archive-card h3 { font: 570 21px/1.24 var(--site-type) !important; margin: 0 0 6px !important; color: #171a20 !important; }
+html body.tesla-site #archiveCategories .archive-card p { margin: 0 !important; color: #5c5e62 !important; font-size: 15px !important; line-height: 1.5; }
+html body.tesla-site #archiveCategories .archive-card__open { padding: 0 !important; min-height: 0 !important; margin: 2px 0 0 !important; font-size: 13px !important; color: #3457b8 !important; }
+@media (max-width: 880px) {
+  html body.tesla-site #main.archive-main { width: calc(100% - 40px) !important; grid-template-columns: minmax(0,1fr); gap: 16px !important; }
+  html body.tesla-site #archiveCategories .archive-category:not([hidden]) { grid-template-columns: minmax(0,1fr) !important; gap: 16px !important; }
+  html body.tesla-site #archiveCategories .archive-category__head { position: static; }
+  html body.tesla-site #chapter-brief .archive-meta-line { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body.tesla-site #chapter-brief #categoryNav { justify-content: flex-start; }
+  html body.tesla-site #chapter-brief #categoryNav a { font-size: 13px !important; padding-inline: 12px !important; }
+}
+
+html body.tesla-site #checkpoint-recovery :is(code,p,a) { overflow-wrap: anywhere; white-space: normal; }
+html body.tesla-site[data-phase] #chapter-brief .chapter-summary .workspace-context { display: none !important; }
+html body.tesla-site #chapter-brief .chapter-summary .atlas-status { margin-bottom: 18px !important; box-shadow: none !important; }
+html body.tesla-site #chapter-brief .chapter-facts .phase-verdict-panel { border-bottom: 1px solid #dedfe2 !important; padding-bottom: 18px !important; }
+
+/* Evidence controls and the recorded-frame explorer */
+html body.tesla-site #experiment-lab { --lab-blue: #3457b8; --lab-ink: #171a20; background: white; }
+html body.tesla-site #experiment-lab .lab-controls { border-radius: 8px; background: #f4f4f4; }
+html body.tesla-site #experiment-lab :is(button,input,select) { border-radius: 4px; }
+html body.tesla-site #experiment-lab .lab-controls :is(label,select) { font-weight: 520; }
+html body.tesla-site #experiment-lab .lab-heading h2 { font-size: clamp(28px,3vw,42px) !important; line-height: 1.13; }
+html body.tesla-site #phaseContent :is(.phase-detail__panel,.phase-detail__context,.claim-boundary),
+html body.tesla-site[data-site-mode] main :is(.report-card,.proof-card,.study-card,.chart-wrap,.model-panel,.transition) {
+  border: none !important;
+  border-radius: 8px !important;
+  background: #f4f4f4 !important;
+  box-shadow: none !important;
+}
+html body.tesla-site #phaseContent .phase-detail__panel p { line-height: 1.65; }
+html body.tesla-site #phaseContent .phase-detail__panel .claim-boundary { background: white !important; border: 0 !important; }
+html body.tesla-site #phaseContent .phase-detail__panel .phase-detail__eyebrow[data-tesla-supporting] { display: none; }
+html body.tesla-site #phaseContent .phase-detail__panel h2 { font-size: clamp(26px,2.25vw,34px) !important; }
+html body.tesla-site[data-site-mode="operate"] main > .intro {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.55fr) minmax(0,1fr) !important;
+  align-items: center;
+  gap: 5vw !important;
+  width: 92% !important;
+  max-width: 1600px !important;
+  margin: auto !important;
+  padding: clamp(24px,3vw,48px) 0 56px !important;
+}
+html body.tesla-site[data-site-mode="operate"] main > .intro .intro-image {
+  grid-area: 1 / 1;
+  width: 100% !important;
+  margin: 0 !important;
+  background: #f4f4f4;
+  padding: 24px;
+  border-radius: 8px !important;
+  text-align: center;
+}
+html body.tesla-site[data-site-mode="operate"] .intro-image img {
+  width: min(100%, max(440px, (100svh - 216px) * 1.094));
+  margin: auto;
+  border-radius: 4px;
+}
+html body.tesla-site[data-site-mode="operate"] main .intro-copy #title {
+  font: 560 clamp(38px,3.8vw,58px)/1.06 var(--site-type) !important;
+  margin: 0 0 16px;
+  text-align: left;
+  letter-spacing: -.035em !important;
+}
+html body.tesla-site main .intro-copy .intro-actions a,
+html body.tesla-site main .intro-copy .intro-actions button { min-width: min(100%,208px); }
+html body.tesla-site main .intro-copy .intro-actions button {
+  color: #171a20;
+  background: #f4f4f4;
+  border: 0;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 14px;
+  padding: 10px 14px;
+}
+html body.tesla-site main .intro-copy .intro-actions button span { text-transform: lowercase; font-size: 12px; }
+html body.tesla-site #explorer { scroll-margin-top: 56px; }
+html body.tesla-site #explorer .model-panel { background: white !important; }
+html body.tesla-site #explorer .frame-navigation button { width: 44px; height: 44px; background: #f4f4f4; border: 0; border-radius: 4px; }
+html body.tesla-site #explorer .frame-navigation button:hover { background: #e8e8e8; }
+html body.tesla-site #explorer .condition-tabs { background: #f4f4f4 !important; padding: 4px; }
+html body.tesla-site #explorer .condition-tabs button[aria-pressed=true] { background: white !important; color: #171a20 !important; box-shadow: 0 2px 6px #171a201f; }
+html body.tesla-site #explorer .scene { border-radius: 6px; overflow: hidden; }
+html body.tesla-site #explorer .local-note { padding: 16px; border: none; background: #f4f4f4; border-radius: 6px; color: #393c41; }
+html body.tesla-site #explorer .toolbar label { min-height: 44px; font-size: 14px; }
+@media(max-width: 900px) {
   html body.tesla-site[data-site-mode="operate"] main > .intro {
-    display: grid !important;
-    grid-template-columns: 1.45fr 1fr !important;
-    align-items: center;
-    gap: 5vw !important;
-    width: 92% !important;
-    max-width: 1600px !important;
-    margin: auto !important;
-    padding: 5vw 0 !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 24px !important;
+    width: min(680px, calc(100% - 40px)) !important;
+    padding-block: 32px !important;
   }
-  html body.tesla-site[data-site-mode="operate"] main > .intro .intro-image { grid-area: 1 / 1; width: 100% !important; }
+  html body.tesla-site[data-site-mode="operate"] main > .intro .intro-image { grid-area: 2/1; padding: 16px; }
+  html body.tesla-site[data-site-mode="operate"] .intro-copy .intro-actions > * { flex: 1 1 240px; }
+  html body.tesla-site #explorer .toolbar label { font-size: 13px; }
+  html body.tesla-site #explorer #conditions {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    margin-inline: 0;
+    width: 100%;
+  }
+  html body.tesla-site #explorer #conditions button { min-width: 0; padding-inline: 2px !important; font-size: 13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(#site-bar) { scroll-behavior: auto !important; }
+  html body #site-bar * { transition: none !important; }
 }

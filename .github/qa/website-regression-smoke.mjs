@@ -35,6 +35,30 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.activeElement?.id === 'mobileMenuToggle');
   console.log('PASS mobile resize, scroll unlock, and Escape focus restoration');
+  const study = page.locator('.study-switch [aria-pressed]');
+  assert.equal(await study.count(), 4);
+  await page.getByRole('button', { name: 'Next study' }).click();
+  await page.locator('.study-switch [aria-pressed=true]').and(study.nth(1)).waitFor();
+  await page.locator('.study-track').press('ArrowLeft');
+  await page.locator('.study-switch [aria-pressed=true]').and(study.first()).waitFor();
+
+  const search = page.getByRole('button', { name: 'Search AegisLand' });
+  const query = page.locator('#site-search input');
+  await search.click();
+  assert.equal(await query.evaluate(el => el === document.activeElement), true);
+  await query.fill('phase 17');
+  const result = page.locator('#site-search a[href$="/phases/phase17/"]');
+  await result.waitFor();
+  await query.press('ArrowDown');
+  assert.equal(await result.evaluate(el => el === document.activeElement), true);
+  await result.press('ArrowUp');
+  await query.fill('no matching phase 0000');
+  assert.match(await page.locator('#site-search [role=status]').innerText(), /No matches/);
+  await query.fill('');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('#site-search').open);
+  assert.equal(await search.evaluate(el => el === document.activeElement), true);
+  console.log('PASS study gallery, phase search and keyboard focus');
   await page.close();
 
   // Deterministic media promises reproduce a slow play() settling after exit
@@ -86,7 +110,16 @@ try {
   await toggle.click();
   await prototype.locator('main a').first().focus();
   assert.equal(await menu.evaluate(el => el.open), false);
-  await prototype.locator('#condition-select').selectOption('blur');
+  const condition = prototype.locator('#condition-select');
+  const chooser = prototype.locator('#frame-select');
+  await chooser.waitFor();
+  const firstFrame = await chooser.inputValue();
+  assert.equal(await condition.inputValue(), 'clean');
+  await prototype.locator('#frame-image').press('ArrowRight');
+  assert.notEqual(await chooser.inputValue(), firstFrame);
+  await prototype.locator('#frame-image').press('ArrowLeft');
+  assert.equal(await chooser.inputValue(), firstFrame);
+  await condition.selectOption('blur');
   await prototype.locator('#cutoff').press('ArrowRight');
   await prototype.locator('#next-frame').click();
   const frame = await prototype.locator('#frame-label').innerText();
@@ -104,8 +137,26 @@ try {
     assert.equal(cutoff, '0.55');
     assert.equal(decision, Number(score) >= Number(cutoff) ? 'accept' : 'abstain');
   }
+  await prototype.locator('#show-prediction').uncheck();
+  await prototype.locator('#model-select').selectOption('baseline');
+  await prototype.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await prototype.locator('#share-case').click();
+  const shared = await prototype.locator('#case-url').inputValue();
+  assert.equal(new URL(shared).origin, new URL(base).origin);
+  await prototype.goto(shared);
+  await chooser.waitFor();
+  assert.equal(await chooser.inputValue(), frame);
+  assert.equal(await condition.inputValue(), 'blur');
+  assert.equal(await prototype.locator('#model-select').inputValue(), 'baseline');
+  assert.equal(await prototype.locator('#cutoff').inputValue(), '0.55');
+  assert.equal(await prototype.locator('#show-prediction').isChecked(), false);
+  assert.equal(await prototype.locator('#predicted-overlay').isVisible(), false);
+  await prototype.locator('#reset-case').click();
+  assert.equal(await chooser.inputValue(), firstFrame);
+  assert.equal(await condition.inputValue(), 'clean');
+  assert.equal(await prototype.locator('#show-prediction').isChecked(), true);
   await prototype.close();
-  console.log('PASS prototype header alignment and menu dismissal');
+  console.log('PASS Camera Lab menu, frame navigation, export, sharing and reset');
 
   const archive = await browser.newPage();
   for (const width of [390, 1440]) {

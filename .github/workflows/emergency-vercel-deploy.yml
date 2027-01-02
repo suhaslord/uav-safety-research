@@ -107,6 +107,8 @@ jobs:
           ! grep -q 'cdn.jsdelivr.net/gh/suhaslord/uav-safety-research' .vercel-release/index.html .vercel-release/vercel.json
 
           test -f .vercel-release/aegisland.css
+          test -s .vercel-release/media/dm-sans-latin.woff2
+          test -s .vercel-release/media/dm-sans-license.txt
           test -s .vercel-release/prototype.html
           test -s .vercel-release/prototype.js
           test -s .vercel-release/prototype.css
@@ -169,7 +171,12 @@ jobs:
           grep -q 'data-home-model="baseline"' .vercel-release/index.html
           grep -q 'data-home-model="phase23"' .vercel-release/index.html
           ! grep -q '/lab/lab.js' .vercel-release/index.html
-          grep -q '/media/perception/synthetic_clean.png' .vercel-release/presentation.js
+          grep -q '/media/perception/kios_clean.jpg' .vercel-release/presentation.js
+          grep -q '/media/perception/kios_clean.jpg' .vercel-release/lab/current-data.js
+          if grep -q '/media/perception/synthetic_' .vercel-release/presentation.js .vercel-release/lab/current-data.js; then
+            echo "Camera examples must use recorded KIOS images."
+            exit 1
+          fi
           ! grep -q 'raw.githubusercontent.com' .vercel-release/presentation.js
           grep -q 'Independent camera validation is still pending.' .vercel-release/index.html
           grep -q '0.8319' .vercel-release/index.html
